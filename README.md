@@ -1,75 +1,166 @@
-# Nuxt Minimal Starter
+# Portfolio Website - Nuxt 3
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Сучасний професійний портфоліо сайт, створений з використанням Nuxt 3, Vue 3, TypeScript та SCSS.
 
-## Setup
+![Portfolio Preview](https://via.placeholder.com/1200x600/10b981/ffffff?text=Portfolio+Website)
 
-Make sure to install dependencies:
+## 🚀 Швидкий старт
 
 ```bash
-# npm
+# Встановлення залежностей
 npm install
 
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
+# Запуск dev сервера
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+Відкрийте http://localhost:3000 у браузері!
 
-Build the application for production:
+**📖 Детальна інструкція:** [QUICKSTART.md](./QUICKSTART.md)
+
+---
+
+## ✨ Особливості
+
+- 🎨 **Сучасний дизайн** - Красивий градієнтний дизайн з анімаціями
+- 🌊 **Паралакс ефекти** - Плавні паралакс анімації для елементів
+- 💫 **Анімації при скролі** - Карточки проєктів з'являються при скролі
+- 🎭 **Анімації при ховері** - Інтерактивні елементи з красивими переходами
+- 🌓 **Темна/світла тема** - Підтримка обох тем
+- 🌍 **Мультимовність** - Українська та англійська мови (i18n)
+- 📱 **Адаптивний дизайн** - Працює на всіх пристроях
+- 🚀 **Висока продуктивність** - Оптимізований код та швидка завантаження
+- ♿ **Доступність** - Семантична розмітка та ARIA атрибути
+
+---
+
+## 🛠 Технології
+
+- **Nuxt 3** - Vue.js фреймворк для SSR/SSG
+- **Vue 3** - Прогресивний JavaScript фреймворк
+- **TypeScript** - Типізований JavaScript
+- **SCSS** - Препроцесор CSS
+- **GSAP** - Бібліотека анімацій
+- **@vueuse/motion** - Vue композаблі для анімацій
+- **@vueuse/core** - Набір Vue композаблів
+- **Nuxt i18n** - Інтернаціоналізація
+
+---
+
+## 📚 Документація
+
+- 📖 **[QUICKSTART.md](./QUICKSTART.md)** - Швидкий старт за 5 хвилин
+- 🧩 **[COMPONENTS.md](./COMPONENTS.md)** - Опис всіх компонентів та композаблів
+- 🎨 **[CUSTOMIZATION.md](./CUSTOMIZATION.md)** - Гід по кастомізації дизайну
+- 🚀 **[DEPLOYMENT.md](./DEPLOYMENT.md)** - Інструкції по розгортанню
+- 💻 **[COMMANDS.md](./COMMANDS.md)** - Корисні команди для роботи
+- 🤝 **[CONTRIBUTING.md](./CONTRIBUTING.md)** - Гід для контриб'юторів
+- 📝 **[CHANGELOG.md](./CHANGELOG.md)** - Історія змін
+- 📊 **[PROJECT_SUMMARY.md](./PROJECT_SUMMARY.md)** - Повний опис проєкту
+
+--- 📁 Структура проєкту
+
+```
+portfolio-nuxt/
+├── assets/
+│   ├── scss/           # Глобальні стилі
+│   └── images/         # Зображення
+├── components/
+│   ├── BackgroundParticles/  # Анімовані частинки в фоні
+│   ├── HeroSection/           # Hero секція головної сторінки
+│   ├── ProjectCard/           # Карточка проєкту
+│   ├── ScrollToTop/           # Кнопка "Наверх"
+│   ├── Header/                # Шапка сайту
+│   ├── Footer/                # Підвал сайту
+│   └── ...                    # Інші компоненти
+├── composables/
+│   ├── useParallax.ts         # Композабл для паралаксу
+│   └── useScrollAnimation.ts  # Композабл для анімацій при скролі
+├── layouts/
+│   ├── desktop.vue    # Десктоп layout
+│   └── mobile.vue     # Мобільний layout
+├── locales/
+│   ├── en.json        # Англійські переклади
+│   └── ua.json        # Українські переклади
+├── pages/
+│   ├── index.vue      # Головна сторінка
+│   └── about/
+│       └── index.vue  # Сторінка "Про мене"
+└── public/
+    └── images/        # Публічні зображення проєктів
+```
+
+## 🚀 Встановлення та запуск
+
+### Передумови
+
+- Node.js v20.19.4
+- npm v10.8.2
+
+### Встановлення залежностей
 
 ```bash
-# npm
+npm install
+```
+
+### Запуск dev сервера
+
+```bash
+npm run dev
+```
+
+Сайт буде доступний за адресою `http://localhost:3000`
+
+### Збірка для продакшну
+
+```bash
 npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
 ```
 
-Locally preview production build:
+### Перегляд продакшн збірки
 
 ```bash
-# npm
 npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## 🎨 Кастомізація
+
+### Зміна контактної інформації
+
+Відредагуйте файл `pages/about/index.vue` та змініть:
+- Email
+- Телефон
+- GitHub
+- Інші контакти
+
+### Додавання проєктів
+
+1. Додайте зображення проєкту в `public/images/`
+2. Оновіть переклади в `locales/ua.json` та `locales/en.json`
+3. Додайте проєкт в масив `projects` в файлі `pages/index.vue`
+
+### Зміна кольорів теми
+
+Відредагуйте файл `assets/scss/theme.scss` для зміни колірної палітри.
+
+## 🌐 Проєкти в портфоліо
+
+- **Rozetka** - Найбільший маркетплейс в Україні
+- **PrivatBank** - Найбільший банк України
+- **Price.ua** - Сервіс порівняння цін
+- **Nova World MMORPG** - Ігровий портал
+- **SVGForce.dev** - Платформа для роботи з SVG
+
+## 📝 Ліцензія
+
+Цей проект створений для особистого використання.
+
+## 👨‍💻 Автор
+
+**Денис Нижегородцев**
+- Full-stack розробник
+- Спеціалізація: Vue.js, Nuxt.js, TypeScript
+
+---
+
+Made with ❤️ using Vue.js and Nuxt 3

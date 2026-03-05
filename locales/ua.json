@@ -1,4 +1,53 @@
 {
   "hello": "Добрий день, {name}!",
-  "language": "Мова"
+  "language": "Мова",
+  "home": {
+    "title": "Привіт, я Денис",
+    "subtitle": "Full-stack розробник",
+    "description": "Створюю сучасні веб-додатки з використанням Vue.js, Nuxt.js, Node.js та інших технологій",
+    "viewWork": "Переглянути роботи",
+    "contactMe": "Зв'язатися зі мною",
+    "myProjects": "Мої проєкти",
+    "projectsSubtitle": "Деякі з моїх останніх робіт"
+  },
+  "projects": {
+    "visitSite": "Відвідати сайт",
+    "rozetka": {
+      "title": "Rozetka",
+      "description": "Найбільший маркетплейс в Україні. Працював над оптимізацією продуктивності та покращенням UX.",
+      "tags": ["Vue.js", "Nuxt.js", "E-commerce"]
+    },
+    "privatbank": {
+      "title": "PrivatBank",
+      "description": "Найбільший банк України. Розробка фронтенду для банківських сервісів та мобільного додатку.",
+      "tags": ["Vue.js", "TypeScript", "Banking"]
+    },
+    "priceua": {
+      "title": "Price.ua",
+      "description": "Сервіс порівняння цін. Створення швидкого та зручного інтерфейсу для пошуку товарів.",
+      "tags": ["Vue.js", "Performance", "Search"]
+    },
+    "playex": {
+      "title": "Nova World MMORPG",
+      "description": "Сайт для MMORPG гри Nova World. Розробка Landing Page з анімаціями та інтерактивними елементами.",
+      "tags": ["Vue.js", "Gaming", "Animations"]
+    },
+    "svgforce": {
+      "title": "SVGForce.dev",
+      "description": "Платформа для роботи з SVG. Інструменти для оптимізації, конвертації та редагування SVG файлів.",
+      "tags": ["Vue.js", "SVG", "Tools"]
+    }
+  },
+  "about": {
+    "title": "Про мене",
+    "subtitle": "Full-stack розробник з досвідом створення сучасних веб-додатків",
+    "description": "Маю досвід роботи з великими проєктами, такими як Rozetka, PrivatBank та Price.ua. Спеціалізуюсь на frontend розробці з використанням Vue.js, Nuxt.js, а також працюю з backend технологіями.",
+    "contact": "Контакти",
+    "email": "Email",
+    "phone": "Телефон",
+    "location": "Місцезнаходження",
+    "locationValue": "Україна",
+    "skills": "Навички",
+    "getInTouch": "Зв'язатися зі мною"
+  }
 }

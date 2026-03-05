@@ -1,10 +1,9 @@
 <template>
   <div :class="$style.wrapper">
     <Header :base-url="baseUrl" />
-    <div :class="['content-wrapper']">
-      <NuxtPage />
-    </div>
+    <NuxtPage />
     <Footer />
+    <ScrollToTop />
   </div>
 </template>
 

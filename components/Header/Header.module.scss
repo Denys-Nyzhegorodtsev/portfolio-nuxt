@@ -1,8 +1,20 @@
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   height: 68px;
-  background-color: var(--primary-color);
+  background-color: var(--color-gray-default);
+  backdrop-filter: blur(10px);
   padding-block: 16px;
   box-sizing: border-box;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-bottom: 1px solid transparent;
+
+  &.scrolled {
+    background-color: rgba(var(--color-gray-default-rgb), 0.9);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border-bottom-color: var(--color-gray-200);
+  }
 }
 
 .hederContent {
@@ -18,4 +30,9 @@
 
 .logo {
   text-decoration: none;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
 }

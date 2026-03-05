@@ -1,5 +1,5 @@
 <template>
-  <header v-if="isMounted" :class="$style.header">
+  <header v-if="isMounted" :class="[$style.header, { [$style.scrolled]: isScrolled }]">
     <div :class="['content-wrapper', 'flex-r', $style.hederContent]">
       <NuxtLink :class="$style.logo" to="/">
         <Logo />
@@ -21,7 +21,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, onMounted } from 'vue';
+  import { ref, onMounted, onUnmounted } from 'vue';
   import menuData from '../Menu/menu.json';
 
   const props = defineProps<{
@@ -30,9 +30,20 @@
 
   const { menu } = menuData;
   const isMounted = ref(false);
+  const isScrolled = ref(false);
+
+  const handleScroll = () => {
+    isScrolled.value = window.scrollY > 50;
+  };
 
   onMounted(() => {
     isMounted.value = true;
+    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+  });
+
+  onUnmounted(() => {
+    window.removeEventListener('scroll', handleScroll);
   });
 </script>
 

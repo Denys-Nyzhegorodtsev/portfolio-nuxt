@@ -1,4 +1,53 @@
 {
   "hello": "Hello, {name}!",
-  "language": "Language"
+  "language": "Language",
+  "home": {
+    "title": "Hi, I'm Denys",
+    "subtitle": "Full-stack Developer",
+    "description": "Creating modern web applications using Vue.js, Nuxt.js, Node.js and other technologies",
+    "viewWork": "View My Work",
+    "contactMe": "Contact Me",
+    "myProjects": "My Projects",
+    "projectsSubtitle": "Some of my recent works"
+  },
+  "projects": {
+    "visitSite": "Visit Site",
+    "rozetka": {
+      "title": "Rozetka",
+      "description": "Ukraine's largest marketplace. Worked on performance optimization and UX improvements.",
+      "tags": ["Vue.js", "Nuxt.js", "E-commerce"]
+    },
+    "privatbank": {
+      "title": "PrivatBank",
+      "description": "Ukraine's largest bank. Frontend development for banking services and mobile app.",
+      "tags": ["Vue.js", "TypeScript", "Banking"]
+    },
+    "priceua": {
+      "title": "Price.ua",
+      "description": "Price comparison service. Creating fast and user-friendly interface for product search.",
+      "tags": ["Vue.js", "Performance", "Search"]
+    },
+    "playex": {
+      "title": "Nova World MMORPG",
+      "description": "Website for Nova World MMORPG game. Landing Page development with animations and interactive elements.",
+      "tags": ["Vue.js", "Gaming", "Animations"]
+    },
+    "svgforce": {
+      "title": "SVGForce.dev",
+      "description": "Platform for working with SVG. Tools for optimization, conversion and editing SVG files.",
+      "tags": ["Vue.js", "SVG", "Tools"]
+    }
+  },
+  "about": {
+    "title": "About Me",
+    "subtitle": "Full-stack developer with experience in creating modern web applications",
+    "description": "I have experience working on large projects such as Rozetka, PrivatBank and Price.ua. I specialize in frontend development using Vue.js, Nuxt.js, and also work with backend technologies.",
+    "contact": "Contact",
+    "email": "Email",
+    "phone": "Phone",
+    "location": "Location",
+    "locationValue": "Ukraine",
+    "skills": "Skills",
+    "getInTouch": "Get In Touch"
+  }
 }
