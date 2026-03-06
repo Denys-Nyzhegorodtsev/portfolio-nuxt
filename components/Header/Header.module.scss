@@ -2,18 +2,39 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  height: 68px;
-  background-color: var(--color-gray-default);
-  backdrop-filter: blur(10px);
-  padding-block: 16px;
+  height: 80px;
+  background: var(--color-gray-default);
+  backdrop-filter: blur(20px);
+  padding: 0;
   box-sizing: border-box;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   border-bottom: 1px solid transparent;
 
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--color-green) 50%,
+      transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
   &.scrolled {
-    background-color: rgba(var(--color-gray-default-rgb), 0.9);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    background: var(--color-gray-default);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
     border-bottom-color: var(--color-gray-200);
+
+    &::before {
+      opacity: 1;
+    }
   }
 }
 
@@ -21,18 +42,59 @@
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  gap: 70px;
+  align-items: center;
+  gap: 60px;
+  height: 80px;
 }
 
 .buttonsWrapper {
-  gap: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .logo {
   text-decoration: none;
-  transition: transform 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      var(--color-green) 0%,
+      #059669 100%
+    );
+    transition: width 0.3s ease;
+  }
 
   &:hover {
-    transform: scale(1.05);
+    transform: translateY(-2px);
+
+    &::after {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    height: 68px;
+  }
+
+  .hederContent {
+    height: 68px;
+    gap: 20px;
+  }
+
+  .buttonsWrapper {
+    gap: 8px;
   }
 }

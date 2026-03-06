@@ -1,18 +1,30 @@
 <template>
-  <footer>
+  <footer :class="$style.footer">
+    <div :class="$style.gradient" />
+    
     <div
       :class="[
         'content-wrapper',
-        dir === 'row' ? 'flex-r' : $style.mobileFooter,
+        props.dir === 'row' ? $style.desktopFooter : $style.mobileFooter,
         $style.footerContent,
       ]"
     >
+      <div :class="$style.brandSection">
+        <NuxtLink to="/" :class="$style.logo">
+          <Logo />
+        </NuxtLink>
+        <p :class="$style.description">
+          {{ $t('footer.description') || 'Creating modern web experiences with Vue.js and Nuxt.js' }}
+        </p>
+      </div>
+
       <section :class="$style.footerBlock">
-        <h4 :class="$style.title">Menu</h4>
+        <h4 :class="$style.title">{{ $t('footer.menu') || 'Menu' }}</h4>
         <Menu dir="col" :links="menu" />
       </section>
-      <section :class="[$style.footerBlock, $style.contacts]">
-        <h4 :class="$style.title">Contacts</h4>
+
+      <section :class="$style.footerBlock">
+        <h4 :class="$style.title">{{ $t('footer.social') || 'Social' }}</h4>
         <Menu
           v-if="isMounted"
           dir="block"
@@ -20,10 +32,27 @@
           icons="true"
         />
       </section>
-      <section :class="[$style.footerBlock, $style.contacts]">
-        <h4 :class="$style.title">Site Variants</h4>
+
+      <section :class="$style.footerBlock">
+        <h4 :class="$style.title">{{ $t('footer.variants') || 'Variants' }}</h4>
         <Menu dir="block" :links="variants" icons="true" />
       </section>
+    </div>
+
+    <div :class="$style.bottomBar">
+      <div :class="['content-wrapper', $style.bottomContent]">
+        <p :class="$style.copyright">
+          © {{ currentYear }} {{ $t('footer.copyright') || 'All rights reserved' }}
+        </p>
+        <div :class="$style.bottomLinks">
+          <NuxtLink :to="localePath('/about')" :class="$style.bottomLink">
+            {{ $t('footer.privacy') || 'Privacy' }}
+          </NuxtLink>
+          <NuxtLink :to="localePath('/about')" :class="$style.bottomLink">
+            {{ $t('footer.terms') || 'Terms' }}
+          </NuxtLink>
+        </div>
+      </div>
     </div>
   </footer>
 </template>
@@ -41,21 +70,17 @@
     dir: { type: String as PropType<'row' | 'col'>, default: 'row' },
   });
 
-  const { dir } = props;
-
   const colorMode = useColorMode();
-
   const isMounted = ref(false);
+  const currentYear = new Date().getFullYear();
 
   const { menu } = menuData;
   const { menu: variants } = variantsData;
 
-  // Визначення кольору іконок в залежності від теми
   const computedIconsColor = computed(() => {
     return colorMode.value === 'dark' ? socialsDataDark.menu : socialsData.menu;
   });
 
-  // Монтуємо компонент
   onMounted(() => {
     isMounted.value = true;
   });

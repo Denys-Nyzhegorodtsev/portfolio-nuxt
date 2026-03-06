@@ -141,7 +141,6 @@ const skills = [
 }
 
 .page {
-  min-height: 100vh;
   background: var(--color-gray-default);
   position: relative;
   overflow-x: hidden;

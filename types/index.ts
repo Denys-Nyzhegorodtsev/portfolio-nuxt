@@ -2,8 +2,9 @@ export interface Project {
   id: string;
   title: string;
   description: string;
+  work: string;
   image: string;
-  tags: string[];
+  preview?: string;
   link?: string;
 }
 

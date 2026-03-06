@@ -4,6 +4,10 @@
     <HeroSection />
     
     <section id="projects" :class="$style.projects">
+      <div
+        :class="$style.projectsParallaxBg"
+        :style="projectsParallax.style.value"
+      />
       <div :class="$style.container">
         <div :class="$style.header">
           <h2 :class="$style.sectionTitle">{{ $t('home.myProjects') }}</h2>
@@ -28,7 +32,7 @@
             {{ $t('home.description') }}
           </p>
           <NuxtLink 
-            :to="localePath('about')"
+            :to="localePath('/about')"
             :class="$style.ctaButton"
           >
             {{ $t('home.contactMe') }}
@@ -45,46 +49,52 @@ import { useI18n } from 'vue-i18n';
 
 const localePath = useLocalePath();
 const { t } = useI18n();
+const projectsParallax = useParallax(0.08);
 
 const projects = computed(() => [
   {
     id: 'rozetka',
     title: t('projects.rozetka.title'),
     description: t('projects.rozetka.description'),
+    work: t('projects.rozetka.work'),
     image: '/images/rozetka.svg',
-    tags: t('projects.rozetka.tags') as unknown as string[],
+    preview: '/images/previews/rozetka.gif',
     link: 'https://rozetka.com.ua'
   },
   {
     id: 'privatbank',
     title: t('projects.privatbank.title'),
     description: t('projects.privatbank.description'),
+    work: t('projects.privatbank.work'),
     image: '/images/privatbank.svg',
-    tags: t('projects.privatbank.tags') as unknown as string[],
+    preview: '/images/previews/privatbank.gif',
     link: 'https://privatbank.ua'
   },
   {
     id: 'priceua',
     title: t('projects.priceua.title'),
     description: t('projects.priceua.description'),
+    work: t('projects.priceua.work'),
     image: '/images/priceua.svg',
-    tags: t('projects.priceua.tags') as unknown as string[],
+    preview: '/images/previews/priceua.gif',
     link: 'https://price.ua'
   },
   {
     id: 'playex',
     title: t('projects.playex.title'),
     description: t('projects.playex.description'),
+    work: t('projects.playex.work'),
     image: '/images/playex.svg',
-    tags: t('projects.playex.tags') as unknown as string[],
+    preview: '/images/previews/playex.gif',
     link: 'https://rz-playex.com'
   },
   {
     id: 'svgforce',
     title: t('projects.svgforce.title'),
     description: t('projects.svgforce.description'),
+    work: t('projects.svgforce.work'),
     image: '/images/svgforce.svg',
-    tags: t('projects.svgforce.tags') as unknown as string[],
+    preview: '/images/previews/svgforce.gif',
     link: 'https://svgforce.dev'
   }
 ]);
@@ -92,7 +102,6 @@ const projects = computed(() => [
 
 <style module lang="scss">
 .page {
-  min-height: 100vh;
   background: var(--color-gray-default);
   position: relative;
   overflow-x: hidden;
@@ -103,6 +112,22 @@ const projects = computed(() => [
   background: var(--color-gray-default);
   position: relative;
   z-index: 1;
+  overflow: hidden;
+}
+
+.projectsParallaxBg {
+  position: absolute;
+  top: -120px;
+  right: 0;
+  bottom: -120px;
+  left: 0;
+  background-image: url('/images/background-1.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .container {
@@ -110,6 +135,8 @@ const projects = computed(() => [
   max-width: 1280px;
   padding: 0 40px;
   margin: 0 auto;
+  position: relative;
+  z-index: 1;
 }
 
 .header {
@@ -134,8 +161,10 @@ const projects = computed(() => [
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: 32px;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  max-width: 900px;
+  margin: 0 auto;
 }
 
 .cta {
@@ -206,8 +235,7 @@ const projects = computed(() => [
   }
   
   .grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 32px;
   }
   
   .ctaTitle {

@@ -20,7 +20,7 @@
               {{ $t('home.viewWork') }}
             </button>
             <NuxtLink
-              :to="localePath('about')"
+              :to="localePath('/about')"
               :class="[$style.button, $style.buttonSecondary]"
             >
               {{ $t('home.contactMe') }}

@@ -14,28 +14,28 @@
     "visitSite": "Visit Site",
     "rozetka": {
       "title": "Rozetka",
-      "description": "Ukraine's largest marketplace. Worked on performance optimization and UX improvements.",
-      "tags": ["Vue.js", "Nuxt.js", "E-commerce"]
+      "description": "Ukraine's largest marketplace with millions of products and tens of thousands of sellers.",
+      "work": "Frontend performance optimization, improving product catalog UX, building cart and checkout components with Vue.js/Nuxt.js."
     },
     "privatbank": {
       "title": "PrivatBank",
-      "description": "Ukraine's largest bank. Frontend development for banking services and mobile app.",
-      "tags": ["Vue.js", "TypeScript", "Banking"]
+      "description": "Ukraine's largest bank with cutting-edge digital services for businesses and individuals.",
+      "work": "Frontend development for banking services, building mobile app interface, payment API integration with Vue.js/TypeScript."
     },
     "priceua": {
       "title": "Price.ua",
-      "description": "Price comparison service. Creating fast and user-friendly interface for product search.",
-      "tags": ["Vue.js", "Performance", "Search"]
+      "description": "Popular price comparison service across thousands of Ukrainian online stores.",
+      "work": "Building fast search and filtering UI, optimizing large list rendering, improving SEO with Vue.js."
     },
     "playex": {
       "title": "Nova World MMORPG",
-      "description": "Website for Nova World MMORPG game. Landing Page development with animations and interactive elements.",
-      "tags": ["Vue.js", "Gaming", "Animations"]
+      "description": "An exciting MMORPG game with open world, PvP battles and crafting system.",
+      "work": "Landing page development with CSS animations and interactive elements, building game launcher UI with Vue.js."
     },
     "svgforce": {
       "title": "SVGForce.dev",
-      "description": "Platform for working with SVG. Tools for optimization, conversion and editing SVG files.",
-      "tags": ["Vue.js", "SVG", "Tools"]
+      "description": "A platform with tools for SVG optimization, conversion and editing.",
+      "work": "Full platform development from scratch: architecture, SVG parser, editor, conversion and optimization system with Vue.js."
     }
   },
   "about": {
@@ -49,5 +49,14 @@
     "locationValue": "Ukraine",
     "skills": "Skills",
     "getInTouch": "Get In Touch"
+  },
+  "footer": {
+    "description": "Creating modern web experiences with Vue.js and Nuxt.js",
+    "menu": "Menu",
+    "social": "Social",
+    "variants": "Variants",
+    "copyright": "All rights reserved",
+    "privacy": "Privacy",
+    "terms": "Terms"
   }
 }
