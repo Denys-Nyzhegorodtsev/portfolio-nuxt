@@ -14,13 +14,15 @@
           <p :class="$style.sectionSubtitle">{{ $t('home.projectsSubtitle') }}</p>
         </div>
         
-        <div :class="$style.grid">
-          <ProjectCard
-            v-for="project in projects"
-            :key="project.id"
-            :project="project"
-          />
-        </div>
+        <ClientOnly>
+          <div :class="$style.grid">
+            <ProjectCard
+              v-for="project in projects"
+              :key="project.id"
+              :project="project"
+            />
+          </div>
+        </ClientOnly>
       </div>
     </section>
     

@@ -1,5 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, it, expect, vi } from 'vitest';
+import { nextTick, ref } from 'vue';
 import Logo from './index.vue';
 import { useColorMode } from '@vueuse/core';
 
@@ -10,7 +11,7 @@ vi.mock('@vueuse/core', () => ({
 
 describe('Logo Component', () => {
   it('renders correctly with default color mode', () => {
-    (useColorMode as ReturnType<typeof vi.fn>).mockReturnValue('light'); // встановлюємо режим 'light'
+    (useColorMode as ReturnType<typeof vi.fn>).mockReturnValue(ref('light')); // встановлюємо режим 'light'
 
     const wrapper = mount(Logo);
 
@@ -21,10 +22,12 @@ describe('Logo Component', () => {
     expect(wrapper.classes().some((c) => c.includes('light'))).toBe(true);
   });
 
-  it('applies dark mode class correctly', () => {
-    (useColorMode as ReturnType<typeof vi.fn>).mockReturnValue('dark'); // встановлюємо режим 'dark'
+  it('applies dark mode class correctly after mount', async () => {
+    (useColorMode as ReturnType<typeof vi.fn>).mockReturnValue(ref('dark')); // встановлюємо режим 'dark'
 
     const wrapper = mount(Logo);
+
+    await nextTick();
 
     // Перевіряємо, що клас для 'dark' режиму присутній
     expect(wrapper.classes().some((c) => c.includes('dark'))).toBe(true);
