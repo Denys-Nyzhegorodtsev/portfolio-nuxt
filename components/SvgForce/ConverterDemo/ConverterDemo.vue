@@ -1,5 +1,12 @@
 <template>
-  <div class="conv" data-inspect="converter">
+  <div
+    class="conv"
+    data-inspect="converter"
+    @pointerenter="pause"
+    @pointerleave="resume"
+    @focusin="pause"
+    @focusout="resume"
+  >
     <div class="inner">
       <div class="bar"><i /><i /><i /><span class="url">svgforce.dev / convert</span></div>
       <div class="body">
@@ -53,7 +60,9 @@ const current = computed(() => snippets.find((s) => s.id === active.value)!);
 const html = computed(() => (prismReady.value, highlight(shown.value, current.value.lang)));
 
 let job = 0;
-let autoplay = true;
+let autoplay = true; // turned off for good once a tab is clicked
+let paused = false; // while the pointer or keyboard focus is on the demo
+let timer: ReturnType<typeof setTimeout> | undefined;
 
 /** Shows a snippet, "typing" it out a few characters per frame. */
 const show = (id: string, animate = true) => {
@@ -76,23 +85,40 @@ const show = (id: string, animate = true) => {
   tick();
 };
 
+/** Rotates to the next tab every 6 s, unless paused or stopped. */
+const schedule = () => {
+  clearTimeout(timer);
+  if (!autoplay || paused || prefersReducedMotion()) return;
+  timer = setTimeout(() => {
+    if (!document.hidden) {
+      const i = autoplayOrder.indexOf(active.value);
+      show(autoplayOrder[(i + 1) % autoplayOrder.length]);
+    }
+    schedule();
+  }, 6000);
+};
+
+const pause = () => {
+  paused = true;
+  clearTimeout(timer);
+};
+const resume = () => {
+  paused = false;
+  schedule(); // a full 6 s again after the pointer leaves
+};
+
 const pick = (id: string) => {
   autoplay = false; // a click stops the rotation
+  clearTimeout(timer);
   show(id);
 };
 
 onMounted(async () => {
   await loadPrism();
   prismReady.value = true;
-  if (prefersReducedMotion()) return;
-  let i = 0;
-  const timer = setInterval(() => {
-    if (!autoplay || document.hidden) return;
-    i = (i + 1) % autoplayOrder.length;
-    show(autoplayOrder[i]);
-  }, 6000);
-  onBeforeUnmount(() => clearInterval(timer));
+  schedule();
 });
+onBeforeUnmount(() => clearTimeout(timer));
 </script>
 
 <style scoped lang="scss" src="./ConverterDemo.scss"></style>
