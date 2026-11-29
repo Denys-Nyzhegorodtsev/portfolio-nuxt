@@ -8,6 +8,18 @@ export default defineNuxtConfig({
   // used by file name only: <VectorField />, not <HeroVectorField />.
   components: [{ path: '~/components', pathPrefix: false }],
 
+  // Addresses of the React and Angular builds, for the framework switcher.
+  // Empty means "not built yet". See app.config.ts.
+  runtimeConfig: {
+    public: {
+      frameworkUrls: {
+        nuxt: '',
+        react: '',
+        angular: '',
+      },
+    },
+  },
+
   css: ['~/assets/scss/tokens.scss', '~/assets/scss/base.scss'],
 
   modules: ['@nuxtjs/color-mode', '@nuxtjs/i18n'],

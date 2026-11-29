@@ -34,7 +34,7 @@
         </div>
         <div class="foot">
           <span>&lt;{{ block.name }} /&gt;</span>
-          <span>{{ lineCount }} {{ c.ui.lines }} · {{ langLabel[langOf(file)] }}</span>
+          <span>{{ framework.label }} · {{ lineCount }} {{ c.ui.lines }} · {{ langLabel[langOf(file)] }}</span>
         </div>
       </template>
     </div>
@@ -51,6 +51,8 @@ import { blocks, loadSource } from '~/inspect/registry';
 
 const c = useContent();
 const { on, current, pinned, toggle } = useInspect();
+// this build's framework; the React and Angular builds ship their own sources
+const { current: framework } = useFramework();
 
 const ide = ref<HTMLElement | null>(null);
 const scroller = ref<HTMLElement | null>(null);

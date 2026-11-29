@@ -8,7 +8,7 @@
  * someone opens Inspect mode.
  */
 const sources = import.meta.glob(
-  ['../components/**/*.vue', '../composables/*.ts', '../content/en.ts', '../utils/*.ts', '../pages/*.vue'],
+  ['../components/**/*.vue', '../composables/*.ts', '../app.config.ts', '../content/en.ts', '../utils/*.ts', '../pages/*.vue'],
   { query: '?raw', import: 'default' },
 ) as Record<string, () => Promise<string>>;
 
@@ -21,6 +21,7 @@ export interface InspectBlock {
 
 export const blocks: Record<string, InspectBlock> = {
   nav: { name: 'SiteNav', files: ['components/SiteNav/index.vue', 'components/ThemeSwitcher/index.vue', 'components/LangSwitcher/index.vue'] },
+  framework: { name: 'FrameworkSwitcher', files: ['components/FrameworkSwitcher/index.vue', 'composables/useFramework.ts', 'app.config.ts'] },
   hero: { name: 'HeroSection', files: ['components/Hero/HeroSection.vue', 'components/Hero/VectorField.vue'] },
   typing: { name: 'TypedRole', files: ['components/Hero/TypedRole.vue', 'composables/useTypingEffect.ts'] },
   button: { name: 'MagneticButton', files: ['components/MagneticButton/index.vue', 'composables/useMagnetic.ts'] },
