@@ -13,6 +13,9 @@ const en: Content = {
     lines: 'lines',
     copy: 'copy',
     copied: 'copied',
+    close: 'Close',
+    minimize: 'Minimise',
+    maximize: 'Zoom',
     framework: 'Framework',
     soon: 'soon',
     here: 'You are here',
@@ -129,6 +132,7 @@ const en: Content = {
   contact: {
     eyebrow: 'Contact',
     title: "Have a product to build? Let's talk.",
+    cv: 'Download CV',
     text: "I'm happy to own a feature across the whole stack, or to set up a frontend from nothing and pair with your backend team.",
   },
   footer: { rights: 'Denys Nyzhehorodtsev', built: 'Built with Nuxt 4, Vue 3 and SCSS' },

@@ -73,13 +73,38 @@
   transform: translateY(20px) scale(0.97);
   opacity: 0;
   pointer-events: none;
-  transition: transform 0.3s var(--ease-out), opacity 0.25s;
+  transition:
+    transform 0.3s var(--ease-out),
+    opacity 0.25s,
+    width 0.3s var(--ease-out),
+    max-height 0.3s var(--ease-out);
   overflow: hidden;
 
   &.on {
     transform: none;
     opacity: 1;
     pointer-events: auto;
+  }
+
+  // minimised: only the title bar stays
+  &.min {
+    grid-template-rows: auto;
+    width: min(420px, calc(100vw - 32px));
+
+    .tabs,
+    .code,
+    .foot,
+    .pin {
+      display: none;
+    }
+  }
+
+  // zoomed: fills the screen with a 16px margin
+  &.max {
+    width: calc(100vw - 32px);
+    height: calc(100vh - 32px - env(safe-area-inset-bottom, 0px));
+    max-height: none;
+    font-size: 1.05em;
   }
 }
 
@@ -93,14 +118,45 @@
   font: 500 0.74rem var(--font-mono);
   color: var(--muted);
 
-  i {
-    width: 10px;
-    height: 10px;
+
+}
+
+.lights {
+  display: flex;
+  gap: 0.45rem;
+
+  button {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: 0;
     border-radius: 50%;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
     flex: none;
-    &:nth-child(1) { background: #ff5f57; }
-    &:nth-child(2) { background: #febc2e; }
-    &:nth-child(3) { background: #28c840; }
+  }
+
+  .close { background: #ff5f57; }
+  .min { background: #febc2e; }
+  .max { background: #28c840; }
+
+  // glyphs appear on hover, as in macOS
+  svg {
+    width: 8px;
+    height: 8px;
+    fill: none;
+    stroke: rgba(0, 0, 0, 0.6);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  &:hover svg,
+  button:focus-visible svg {
+    opacity: 1;
   }
 }
 

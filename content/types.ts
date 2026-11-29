@@ -20,6 +20,9 @@ export interface Content {
     lines: string;
     copy: string;
     copied: string;
+    close: string;
+    minimize: string;
+    maximize: string;
     framework: string;
     soon: string;
     here: string;
@@ -68,6 +71,7 @@ export interface Content {
   contact: {
     eyebrow: string;
     title: string;
+    cv: string;
     text: string;
   };
   footer: { rights: string; built: string };

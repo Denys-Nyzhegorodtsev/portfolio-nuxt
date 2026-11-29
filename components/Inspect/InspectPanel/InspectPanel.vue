@@ -8,10 +8,21 @@
     <div class="hint" :class="{ on: hint }">{{ c.ui.inspectHint }}</div>
 
     <!-- the "IDE" with the real source of the block -->
-    <div ref="ide" class="ide" :class="{ on: on && block }" role="dialog" :aria-label="block ? `${block.name} source` : undefined" data-inspect="inspect">
+    <div ref="ide" class="ide" :class="[size, { on: on && block }]" role="dialog" :aria-label="block ? `${block.name} source` : undefined" data-inspect="inspect">
       <template v-if="block">
-        <div class="title">
-          <i /><i /><i />
+        <div class="title" @dblclick="setSize(size === 'max' ? 'normal' : 'max')">
+          <!-- window buttons, like macOS: close, minimise, zoom -->
+          <div class="lights">
+            <button type="button" class="close" :aria-label="c.ui.close" :title="c.ui.close" @click="toggle(false)">
+              <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 3l4 4M7 3 3 7" /></svg>
+            </button>
+            <button type="button" class="min" :aria-label="c.ui.minimize" :title="c.ui.minimize" @click="setSize(size === 'min' ? 'normal' : 'min')">
+              <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 5h5" /></svg>
+            </button>
+            <button type="button" class="max" :aria-label="c.ui.maximize" :title="c.ui.maximize" @click="setSize(size === 'max' ? 'normal' : 'max')">
+              <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2.5v5M2.5 5h5" /></svg>
+            </button>
+          </div>
           <span class="path">{{ file }}</span>
           <span class="pin">{{ pinned ? c.ui.pinned : c.ui.clickToPin }}</span>
         </div>
@@ -61,6 +72,11 @@ const source = ref('');
 const prismReady = ref(false);
 const hint = ref(false);
 const box = ref<DOMRect | null>(null);
+
+/** Window size: normal, minimised to the title bar, or zoomed to fill the screen */
+type Size = 'normal' | 'min' | 'max';
+const size = ref<Size>('normal');
+const setSize = (v: Size) => (size.value = v);
 let target: HTMLElement | null = null;
 
 const block = computed(() => (current.value ? blocks[current.value] : null));
@@ -155,6 +171,7 @@ watch(on, async (v) => {
     follow();
   } else {
     cancelAnimationFrame(raf);
+    size.value = 'normal';
     target = null;
     box.value = null;
   }
