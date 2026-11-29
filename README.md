@@ -1,166 +1,48 @@
-# Portfolio Website - Nuxt 3
+# denys.dev — Nuxt build
 
-Сучасний професійний портфоліо сайт, створений з використанням Nuxt 3, Vue 3, TypeScript та SCSS.
-
-![Portfolio Preview](https://via.placeholder.com/1200x600/10b981/ffffff?text=Portfolio+Website)
-
-## 🚀 Швидкий старт
-
-```bash
-# Встановлення залежностей
-npm install
-
-# Запуск dev сервера
-npm run dev
-```
-
-Відкрийте http://localhost:3000 у браузері!
-
-**📖 Детальна інструкція:** [QUICKSTART.md](./QUICKSTART.md)
-
----
-
-## ✨ Особливості
-
-- 🎨 **Сучасний дизайн** - Красивий градієнтний дизайн з анімаціями
-- 🌊 **Паралакс ефекти** - Плавні паралакс анімації для елементів
-- 💫 **Анімації при скролі** - Карточки проєктів з'являються при скролі
-- 🎭 **Анімації при ховері** - Інтерактивні елементи з красивими переходами
-- 🌓 **Темна/світла тема** - Підтримка обох тем
-- 🌍 **Мультимовність** - Українська та англійська мови (i18n)
-- 📱 **Адаптивний дизайн** - Працює на всіх пристроях
-- 🚀 **Висока продуктивність** - Оптимізований код та швидка завантаження
-- ♿ **Доступність** - Семантична розмітка та ARIA атрибути
-
----
-
-## 🛠 Технології
-
-- **Nuxt 3** - Vue.js фреймворк для SSR/SSG
-- **Vue 3** - Прогресивний JavaScript фреймворк
-- **TypeScript** - Типізований JavaScript
-- **SCSS** - Препроцесор CSS
-- **GSAP** - Бібліотека анімацій
-- **@vueuse/motion** - Vue композаблі для анімацій
-- **@vueuse/core** - Набір Vue композаблів
-- **Nuxt i18n** - Інтернаціоналізація
-
----
-
-## 📚 Документація
-
-- 📖 **[QUICKSTART.md](./QUICKSTART.md)** - Швидкий старт за 5 хвилин
-- 🧩 **[COMPONENTS.md](./COMPONENTS.md)** - Опис всіх компонентів та композаблів
-- 🎨 **[CUSTOMIZATION.md](./CUSTOMIZATION.md)** - Гід по кастомізації дизайну
-- 🚀 **[DEPLOYMENT.md](./DEPLOYMENT.md)** - Інструкції по розгортанню
-- 💻 **[COMMANDS.md](./COMMANDS.md)** - Корисні команди для роботи
-- 🤝 **[CONTRIBUTING.md](./CONTRIBUTING.md)** - Гід для контриб'юторів
-- 📝 **[CHANGELOG.md](./CHANGELOG.md)** - Історія змін
-- 📊 **[PROJECT_SUMMARY.md](./PROJECT_SUMMARY.md)** - Повний опис проєкту
-
---- 📁 Структура проєкту
-
-```
-portfolio-nuxt/
-├── assets/
-│   ├── scss/           # Глобальні стилі
-│   └── images/         # Зображення
-├── components/
-│   ├── BackgroundParticles/  # Анімовані частинки в фоні
-│   ├── HeroSection/           # Hero секція головної сторінки
-│   ├── ProjectCard/           # Карточка проєкту
-│   ├── ScrollToTop/           # Кнопка "Наверх"
-│   ├── Header/                # Шапка сайту
-│   ├── Footer/                # Підвал сайту
-│   └── ...                    # Інші компоненти
-├── composables/
-│   ├── useParallax.ts         # Композабл для паралаксу
-│   └── useScrollAnimation.ts  # Композабл для анімацій при скролі
-├── layouts/
-│   ├── desktop.vue    # Десктоп layout
-│   └── mobile.vue     # Мобільний layout
-├── locales/
-│   ├── en.json        # Англійські переклади
-│   └── ua.json        # Українські переклади
-├── pages/
-│   ├── index.vue      # Головна сторінка
-│   └── about/
-│       └── index.vue  # Сторінка "Про мене"
-└── public/
-    └── images/        # Публічні зображення проєктів
-```
-
-## 🚀 Встановлення та запуск
-
-### Передумови
-
-- Node.js v20.19.4
-- npm v10.8.2
-
-### Встановлення залежностей
+Personal portfolio of Denys Nyzhehorodtsev, built from the `Vue/portfolio-nuxt`
+starter and the design prototype. Nuxt 4, Vue 3, SCSS, static output.
 
 ```bash
 npm install
+npm run dev        # http://localhost:3000
+npm run generate   # static site in .output/public (/, /ua)
+npm test           # checks the Inspect registry
 ```
 
-### Запуск dev сервера
+## What's where
+
+| Path | What |
+| --- | --- |
+| `content/en.ts`, `content/ua.ts` | All page copy, English and Ukrainian (`/` and `/ua`) |
+| `components/<Section>/` | One folder per section: Hero, SvgForce, Work, Realtime, Skills, Contact |
+| `components/Inspect/InspectPanel.vue` | Inspect mode (key **I**): outlines a block and shows its source |
+| `inspect/registry.ts` | Which source files each `data-inspect` block shows, loaded with `?raw` |
+| `components/FrameworkSwitcher/` + `app.config.ts` | Nuxt / React / Angular switcher |
+| `assets/scss/tokens.scss` | Colours and type, dark by default, `html.light` for light |
+| `public/docs/` | CVs linked from the hero |
+
+## Three builds, one design
+
+The same site will exist in Nuxt, React and Angular, each as its own project.
+The switcher in the nav links between them and keeps the path, language and
+section. Inspect mode in each build shows that build's own code.
+
+To keep them interchangeable, every build follows the same contract:
+
+1. The same `data-inspect` keys on the same blocks: `nav`, `framework`, `hero`,
+   `typing`, `button`, `stats`, `marquee`, `svgforce`, `converter`, `work`,
+   `card`, `ticker`, `skills`, `contact`, `footer`.
+2. The same routes: `/` English, `/ua` Ukrainian, section anchors
+   `#svgforce`, `#work`, `#skills`, `#contact`.
+3. The same copy: `content/en.ts` and `content/ua.ts` can be copied as is.
+
+When a React or Angular build is deployed, set its address and redeploy:
 
 ```bash
-npm run dev
+NUXT_PUBLIC_FRAMEWORK_URLS_REACT=https://react.example.dev \
+NUXT_PUBLIC_FRAMEWORK_URLS_ANGULAR=https://angular.example.dev \
+npm run generate
 ```
 
-Сайт буде доступний за адресою `http://localhost:3000`
-
-### Збірка для продакшну
-
-```bash
-npm run build
-```
-
-### Перегляд продакшн збірки
-
-```bash
-npm run preview
-```
-
-## 🎨 Кастомізація
-
-### Зміна контактної інформації
-
-Відредагуйте файл `pages/about/index.vue` та змініть:
-- Email
-- Телефон
-- GitHub
-- Інші контакти
-
-### Додавання проєктів
-
-1. Додайте зображення проєкту в `public/images/`
-2. Оновіть переклади в `locales/ua.json` та `locales/en.json`
-3. Додайте проєкт в масив `projects` в файлі `pages/index.vue`
-
-### Зміна кольорів теми
-
-Відредагуйте файл `assets/scss/theme.scss` для зміни колірної палітри.
-
-## 🌐 Проєкти в портфоліо
-
-- **Rozetka** - Найбільший маркетплейс в Україні
-- **PrivatBank** - Найбільший банк України
-- **Price.ua** - Сервіс порівняння цін
-- **Nova World MMORPG** - Ігровий портал
-- **SVGForce.dev** - Платформа для роботи з SVG
-
-## 📝 Ліцензія
-
-Цей проект створений для особистого використання.
-
-## 👨‍💻 Автор
-
-**Денис Нижегородцев**
-- Full-stack розробник
-- Спеціалізація: Vue.js, Nuxt.js, TypeScript
-
----
-
-Made with ❤️ using Vue.js and Nuxt 3
+Until then the switcher shows those options as "soon".
