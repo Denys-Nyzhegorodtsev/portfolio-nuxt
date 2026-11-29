@@ -32,17 +32,4 @@ onMounted(() => {
 });
 </script>
 
-<style scoped lang="scss">
-.inspect-btn[aria-pressed='true'] {
-  background: var(--accent);
-  color: var(--bg);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 25%, transparent);
-}
-
-@media (max-width: 760px) {
-  .hide-sm {
-    display: none;
-  }
-}
-</style>
+<style scoped lang="scss" src="./InspectToggle.scss"></style>

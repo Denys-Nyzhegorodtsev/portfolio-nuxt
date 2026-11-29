@@ -18,27 +18,4 @@
 const localePath = useLocalePath();
 </script>
 
-<style scoped lang="scss">
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  font: 600 1rem var(--font-display);
-  text-decoration: none;
-
-  svg {
-    width: 30px;
-    height: 30px;
-  }
-
-  path {
-    stroke-dasharray: 120;
-    stroke-dashoffset: 120;
-    animation: draw 1.6s 0.2s cubic-bezier(0.6, 0.1, 0.2, 1) forwards;
-  }
-}
-
-.tld {
-  color: var(--faint);
-}
-</style>
+<style scoped lang="scss" src="./Logo.scss"></style>

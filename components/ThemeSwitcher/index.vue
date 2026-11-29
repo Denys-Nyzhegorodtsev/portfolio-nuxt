@@ -22,12 +22,4 @@ const toggle = () => {
 };
 </script>
 
-<style scoped lang="scss">
-.moon,
-html.light .sun {
-  display: none;
-}
-html.light .moon {
-  display: block;
-}
-</style>
+<style scoped lang="scss" src="./ThemeSwitcher.scss"></style>

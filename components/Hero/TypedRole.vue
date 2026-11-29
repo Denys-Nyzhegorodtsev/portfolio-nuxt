@@ -11,21 +11,4 @@ const props = defineProps<{ words: string[] }>();
 const text = useTypingEffect(() => props.words, { typeMs: 60, eraseMs: 28, holdMs: 1800 });
 </script>
 
-<style scoped lang="scss">
-.role {
-  margin: 1.6rem 0 0;
-  font: 500 clamp(1.05rem, 2.4vw, 1.4rem) / 1.4 var(--font-mono);
-  color: var(--muted);
-  min-height: 2.8em;
-}
-
-.kw {
-  color: var(--tok-kw);
-}
-.fn {
-  color: var(--tok-fn);
-}
-.str {
-  color: var(--tok-str);
-}
-</style>
+<style scoped lang="scss" src="./TypedRole.scss"></style>

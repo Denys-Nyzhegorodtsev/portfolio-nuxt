@@ -20,10 +20,4 @@ const points = computed(() => {
 });
 </script>
 
-<style scoped>
-.spark {
-  width: 70px;
-  height: 22px;
-  vertical-align: middle;
-}
-</style>
+<style scoped lang="scss" src="./SparkLine.scss"></style>
