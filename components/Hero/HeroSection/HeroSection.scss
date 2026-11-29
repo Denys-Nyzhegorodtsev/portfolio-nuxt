@@ -23,13 +23,9 @@
   align-items: center;
   gap: clamp(1.5rem, 4vw, 3.5rem);
 
+  // on narrow screens the big portrait gives way to the avatar next to the first name
   @media (max-width: 1080px) {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.8rem;
-
-    > :last-child {
-      order: -1;
-    }
   }
 }
 

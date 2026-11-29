@@ -9,7 +9,6 @@
           :alt="alt"
           width="720"
           height="900"
-          fetchpriority="high"
           decoding="async"
         >
       </picture>
@@ -25,8 +24,9 @@
  */
 defineProps<{ alt: string }>();
 
-/** Rendered width: ~170 px on phones, up to ~330 px next to the name. */
-const SIZES = '(max-width: 1080px) 180px, 330px';
+/** ~330 px next to the name. Hidden on narrow screens, where "1px" makes it pick
+ * the small file the avatar uses anyway, so nothing extra is downloaded. */
+const SIZES = '(max-width: 1080px) 1px, 330px';
 const srcset = (ext: 'avif' | 'webp') => `/images/me/me-360.${ext} 360w, /images/me/me-720.${ext} 720w`;
 </script>
 

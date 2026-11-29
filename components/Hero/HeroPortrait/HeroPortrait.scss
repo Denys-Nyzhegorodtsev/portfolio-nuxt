@@ -17,11 +17,7 @@
   }
 
   @media (max-width: 1080px) {
-    width: clamp(132px, 36vw, 180px);
-
-    &::before {
-      filter: blur(28px);
-    }
+    display: none;
   }
 }
 
@@ -77,9 +73,6 @@ img {
     background: var(--accent-3);
   }
 
-  @media (max-width: 1080px) {
-    display: none;
-  }
 }
 
 @keyframes appear {

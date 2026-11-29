@@ -37,6 +37,8 @@ const en: Content = {
     ctaSource: "Read this page's source",
     ctaCv: 'Download CV',
     photoAlt: 'Denys Nyzhehorodtsev, portrait',
+    photoShow: 'Show my photo',
+    photoClose: 'Close photo',
     stats: [
       { value: 15, label: 'years shipping UI, since 2011' },
       { value: 5, suffix: '+', label: 'years with React, Angular, RN' },

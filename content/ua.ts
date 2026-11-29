@@ -37,6 +37,8 @@ const ua: Content = {
     ctaSource: 'Код цієї сторінки',
     ctaCv: 'Завантажити CV',
     photoAlt: 'Денис Нижегородцев, портрет',
+    photoShow: 'Показати моє фото',
+    photoClose: 'Закрити фото',
     stats: [
       { value: 15, label: 'років роблю UI, з 2011' },
       { value: 5, suffix: '+', label: 'років з React, Angular, RN' },

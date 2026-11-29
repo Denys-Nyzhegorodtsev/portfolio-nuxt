@@ -8,8 +8,11 @@
         <div class="text">
           <div class="status"><span class="dot" />{{ c.hero.status }}</div>
 
-          <h1>
-            <span class="line"><span>{{ c.hero.first }}</span></span>
+          <!-- named explicitly: the avatar button inside would otherwise join the name -->
+          <h1 :aria-label="`${c.hero.first} ${c.hero.last}`">
+            <span class="line">
+              <span>{{ c.hero.first }}<HeroAvatar :alt="c.hero.photoAlt" :show="c.hero.photoShow" :close="c.hero.photoClose" /></span>
+            </span>
             <span class="line"><span class="grad">{{ c.hero.last }}</span></span>
           </h1>
 

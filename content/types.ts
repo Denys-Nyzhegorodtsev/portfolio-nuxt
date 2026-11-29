@@ -38,6 +38,8 @@ export interface Content {
     ctaSource: string;
     ctaCv: string;
     photoAlt: string;
+    photoShow: string;
+    photoClose: string;
     stats: { value: number; suffix?: string; label: string }[];
   };
   tech: string[];
