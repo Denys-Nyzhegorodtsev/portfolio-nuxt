@@ -24,6 +24,17 @@
               <span>{{ l.handle }}</span>
             </div>
           </a>
+
+          <div class="link cv">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3" /></svg>
+            <div class="text">
+              <small>{{ c.contact.cv }}</small>
+              <span>PDF</span>
+            </div>
+            <div class="cv-files">
+              <a v-for="f in CV_FILES" :key="f.href" class="copy" :href="f.href" download>↓ {{ f.label }}</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -31,6 +42,8 @@
 </template>
 
 <script setup lang="ts">
+import { CV_FILES } from '~/content/cv';
+
 const c = useContent();
 
 const EMAIL = 'denis.nigegorodcev@gmail.com';

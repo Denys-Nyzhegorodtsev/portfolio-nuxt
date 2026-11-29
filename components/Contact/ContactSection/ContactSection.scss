@@ -97,6 +97,29 @@
   }
 }
 
+// CV row spans both columns and offers one download per CV
+.cv {
+  grid-column: 1 / -1;
+
+  &:hover {
+    transform: none;
+  }
+}
+
+.cv-files {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+
+  .copy {
+    margin-left: 0;
+    font: 500 0.78rem var(--font-mono);
+    padding: 0.4rem 0.7rem;
+  }
+}
+
 @media (max-width: 620px) {
   .links {
     grid-template-columns: minmax(0, 1fr);

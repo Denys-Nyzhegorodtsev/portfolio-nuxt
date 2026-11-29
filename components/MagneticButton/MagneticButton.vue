@@ -8,6 +8,7 @@
     :type="href ? undefined : 'button'"
     :target="external ? '_blank' : undefined"
     :rel="external ? 'noopener' : undefined"
+    :download="download || undefined"
     data-inspect="button"
     v-on="magnet"
   >
@@ -23,6 +24,8 @@ const props = defineProps<{
   href?: string;
   variant?: 'primary' | 'ghost';
   external?: boolean;
+  /** Save the linked file instead of opening it; a string sets the file name */
+  download?: boolean | string;
 }>();
 
 const tag = computed(() => (props.href ? 'a' : 'button'));

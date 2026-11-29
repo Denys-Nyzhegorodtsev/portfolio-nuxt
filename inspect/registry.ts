@@ -8,7 +8,7 @@
  * someone opens Inspect mode.
  */
 const sources = import.meta.glob(
-  ['../components/**/*.vue', '../components/**/*.scss', '../composables/*.ts', '../app.config.ts', '../content/en.ts', '../utils/*.ts', '../pages/*.vue'],
+  ['../components/**/*.vue', '../components/**/*.scss', '../composables/*.ts', '../app.config.ts', '../content/en.ts', '../content/cv.ts', '../utils/*.ts', '../pages/*.vue'],
   { query: '?raw', import: 'default' },
 ) as Record<string, () => Promise<string>>;
 
@@ -33,7 +33,7 @@ export const blocks: Record<string, InspectBlock> = {
   card: { name: 'ProjectCard', files: ['components/Work/ProjectCard/ProjectCard.vue', 'components/Work/ProjectCard/ProjectCard.scss', 'composables/useTilt.ts'] },
   ticker: { name: 'LiveTicker', files: ['components/Realtime/LiveTicker/LiveTicker.vue', 'components/Realtime/LiveTicker/LiveTicker.scss', 'components/Realtime/SparkLine/SparkLine.vue', 'components/Realtime/SparkLine/SparkLine.scss'] },
   skills: { name: 'SkillsSection', files: ['components/Skills/SkillsSection/SkillsSection.vue', 'components/Skills/SkillsSection/SkillsSection.scss'] },
-  contact: { name: 'ContactSection', files: ['components/Contact/ContactSection/ContactSection.vue', 'components/Contact/ContactSection/ContactSection.scss'] },
+  contact: { name: 'ContactSection', files: ['components/Contact/ContactSection/ContactSection.vue', 'components/Contact/ContactSection/ContactSection.scss', 'content/cv.ts'] },
   footer: { name: 'SiteFooter', files: ['components/SiteFooter/SiteFooter.vue', 'components/SiteFooter/SiteFooter.scss'] },
   inspect: { name: 'InspectPanel', files: ['components/Inspect/InspectPanel/InspectPanel.vue', 'components/Inspect/InspectPanel/InspectPanel.scss', 'inspect/registry.ts', 'composables/useInspect.ts'] },
 };
