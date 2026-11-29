@@ -11,7 +11,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
             <div class="text">
               <small>Email</small>
-              <a :href="`mailto:${EMAIL}`">{{ EMAIL }}</a>
+              <!-- if it must wrap (very narrow phones), wrap after the @ -->
+              <a :href="`mailto:${EMAIL}`">{{ EMAIL_USER }}@<wbr>{{ EMAIL_DOMAIN }}</a>
             </div>
             <button class="copy" type="button" @click="copy">{{ copied ? c.ui.copied : c.ui.copy }}</button>
           </div>
@@ -47,6 +48,7 @@ import { CV_FILES } from '~/content/cv';
 const c = useContent();
 
 const EMAIL = 'denis.nigegorodcev@gmail.com';
+const [EMAIL_USER, EMAIL_DOMAIN] = EMAIL.split('@');
 
 const LINKS = [
   {

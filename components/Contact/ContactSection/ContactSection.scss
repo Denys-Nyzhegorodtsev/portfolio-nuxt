@@ -5,7 +5,7 @@
 .contact {
   position: relative;
   border-radius: 24px;
-  padding: clamp(2rem, 6vw, 4rem);
+  padding: clamp(1.25rem, 6vw, 4rem);
   border: 1px solid var(--line);
   background:
     radial-gradient(800px 300px at 15% 0%, color-mix(in oklab, var(--accent-2) 20%, transparent), transparent 70%),
@@ -120,8 +120,29 @@
   }
 }
 
-@media (max-width: 620px) {
+// two columns only when a card is wide enough for the whole e-mail
+@media (max-width: 940px) {
   .links {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  // the e-mail needs the card's full width to fit on one line, so the values
+  // scale with the screen and "copy" moves up to the label's row
+  .link {
+    position: relative;
+    padding-inline: 0.9rem;
+
+    span,
+    a {
+      font-size: clamp(0.75rem, 3.5vw, 0.95rem);
+    }
+
+    > .copy {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+    }
   }
 }
