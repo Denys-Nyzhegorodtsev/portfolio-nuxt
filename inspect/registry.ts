@@ -20,22 +20,22 @@ export interface InspectBlock {
 }
 
 export const blocks: Record<string, InspectBlock> = {
-  nav: { name: 'SiteNav', files: ['components/SiteNav/index.vue', 'components/SiteNav/SiteNav.scss', 'components/ThemeSwitcher/index.vue', 'components/ThemeSwitcher/ThemeSwitcher.scss', 'components/LangSwitcher/index.vue'] },
-  framework: { name: 'FrameworkSwitcher', files: ['components/FrameworkSwitcher/index.vue', 'components/FrameworkSwitcher/FrameworkSwitcher.scss', 'composables/useFramework.ts', 'app.config.ts'] },
-  hero: { name: 'HeroSection', files: ['components/Hero/HeroSection.vue', 'components/Hero/HeroSection.scss', 'components/Hero/VectorField.vue', 'components/Hero/VectorField.scss'] },
-  typing: { name: 'TypedRole', files: ['components/Hero/TypedRole.vue', 'components/Hero/TypedRole.scss', 'composables/useTypingEffect.ts'] },
-  button: { name: 'MagneticButton', files: ['components/MagneticButton/index.vue', 'components/MagneticButton/MagneticButton.scss', 'composables/useMagnetic.ts'] },
-  stats: { name: 'HeroStats', files: ['components/Hero/HeroStats.vue', 'components/Hero/HeroStats.scss', 'composables/useCountUp.ts'] },
-  marquee: { name: 'TechMarquee', files: ['components/TechMarquee/index.vue', 'components/TechMarquee/TechMarquee.scss'] },
-  converter: { name: 'ConverterDemo', files: ['components/SvgForce/ConverterDemo.vue', 'components/SvgForce/ConverterDemo.scss', 'components/SvgForce/snippets.ts', 'utils/highlight.ts'] },
-  svgforce: { name: 'SvgForceSection', files: ['components/SvgForce/SvgForceSection.vue', 'components/SvgForce/SvgForceSection.scss'] },
-  work: { name: 'WorkSection', files: ['components/Work/WorkSection.vue', 'components/Work/WorkSection.scss', 'content/en.ts'] },
-  card: { name: 'ProjectCard', files: ['components/Work/ProjectCard.vue', 'components/Work/ProjectCard.scss', 'composables/useTilt.ts'] },
-  ticker: { name: 'LiveTicker', files: ['components/Realtime/LiveTicker.vue', 'components/Realtime/LiveTicker.scss', 'components/Realtime/SparkLine.vue', 'components/Realtime/SparkLine.scss'] },
-  skills: { name: 'SkillsSection', files: ['components/Skills/SkillsSection.vue', 'components/Skills/SkillsSection.scss'] },
-  contact: { name: 'ContactSection', files: ['components/Contact/ContactSection.vue', 'components/Contact/ContactSection.scss'] },
-  footer: { name: 'SiteFooter', files: ['components/SiteFooter/index.vue', 'components/SiteFooter/SiteFooter.scss'] },
-  inspect: { name: 'InspectPanel', files: ['components/Inspect/InspectPanel.vue', 'components/Inspect/InspectPanel.scss', 'inspect/registry.ts', 'composables/useInspect.ts'] },
+  nav: { name: 'SiteNav', files: ['components/SiteNav/SiteNav.vue', 'components/SiteNav/SiteNav.scss', 'components/ThemeSwitcher/ThemeSwitcher.vue', 'components/ThemeSwitcher/ThemeSwitcher.scss', 'components/LangSwitcher/LangSwitcher.vue'] },
+  framework: { name: 'FrameworkSwitcher', files: ['components/FrameworkSwitcher/FrameworkSwitcher.vue', 'components/FrameworkSwitcher/FrameworkSwitcher.scss', 'composables/useFramework.ts', 'app.config.ts'] },
+  hero: { name: 'HeroSection', files: ['components/Hero/HeroSection/HeroSection.vue', 'components/Hero/HeroSection/HeroSection.scss', 'components/Hero/VectorField/VectorField.vue', 'components/Hero/VectorField/VectorField.scss'] },
+  typing: { name: 'TypedRole', files: ['components/Hero/TypedRole/TypedRole.vue', 'components/Hero/TypedRole/TypedRole.scss', 'composables/useTypingEffect.ts'] },
+  button: { name: 'MagneticButton', files: ['components/MagneticButton/MagneticButton.vue', 'components/MagneticButton/MagneticButton.scss', 'composables/useMagnetic.ts'] },
+  stats: { name: 'HeroStats', files: ['components/Hero/HeroStats/HeroStats.vue', 'components/Hero/HeroStats/HeroStats.scss', 'composables/useCountUp.ts'] },
+  marquee: { name: 'TechMarquee', files: ['components/TechMarquee/TechMarquee.vue', 'components/TechMarquee/TechMarquee.scss'] },
+  converter: { name: 'ConverterDemo', files: ['components/SvgForce/ConverterDemo/ConverterDemo.vue', 'components/SvgForce/ConverterDemo/ConverterDemo.scss', 'components/SvgForce/ConverterDemo/snippets.ts', 'utils/highlight.ts'] },
+  svgforce: { name: 'SvgForceSection', files: ['components/SvgForce/SvgForceSection/SvgForceSection.vue', 'components/SvgForce/SvgForceSection/SvgForceSection.scss'] },
+  work: { name: 'WorkSection', files: ['components/Work/WorkSection/WorkSection.vue', 'components/Work/WorkSection/WorkSection.scss', 'content/en.ts'] },
+  card: { name: 'ProjectCard', files: ['components/Work/ProjectCard/ProjectCard.vue', 'components/Work/ProjectCard/ProjectCard.scss', 'composables/useTilt.ts'] },
+  ticker: { name: 'LiveTicker', files: ['components/Realtime/LiveTicker/LiveTicker.vue', 'components/Realtime/LiveTicker/LiveTicker.scss', 'components/Realtime/SparkLine/SparkLine.vue', 'components/Realtime/SparkLine/SparkLine.scss'] },
+  skills: { name: 'SkillsSection', files: ['components/Skills/SkillsSection/SkillsSection.vue', 'components/Skills/SkillsSection/SkillsSection.scss'] },
+  contact: { name: 'ContactSection', files: ['components/Contact/ContactSection/ContactSection.vue', 'components/Contact/ContactSection/ContactSection.scss'] },
+  footer: { name: 'SiteFooter', files: ['components/SiteFooter/SiteFooter.vue', 'components/SiteFooter/SiteFooter.scss'] },
+  inspect: { name: 'InspectPanel', files: ['components/Inspect/InspectPanel/InspectPanel.vue', 'components/Inspect/InspectPanel/InspectPanel.scss', 'inspect/registry.ts', 'composables/useInspect.ts'] },
 };
 
 // registry.ts can't glob itself without a cycle, so it is added by hand
