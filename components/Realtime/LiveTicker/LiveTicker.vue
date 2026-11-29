@@ -24,8 +24,8 @@
 <script setup lang="ts">
 /**
  * A fake price stream. In production this would be a WebSocket; here a timer
- * pushes a random tick to one row every 180–680 ms. Re-keying the row on each
- * tick restarts its flash animation.
+ * pushes a tick to one row every 1.6–3 s (never the same row twice in a row),
+ * calm enough to read. Re-keying the row on each tick restarts its flash.
  */
 defineProps<{ connected: string; head: string[]; note: string }>();
 
@@ -65,8 +65,13 @@ const format = (v: number) =>
 const change = (r: Row) => (r.price / r.open - 1) * 100;
 const signed = (n: number) => `${n >= 0 ? '+' : ''}${n.toFixed(2)}%`;
 
+let last = -1;
+
 const tick = () => {
-  const row = rows.value[Math.floor(Math.random() * rows.value.length)];
+  let i = Math.floor(Math.random() * (rows.value.length - 1));
+  if (i >= last) i++; // skip the row that just changed
+  last = i;
+  const row = rows.value[i];
   const next = row.price * (1 + (Math.random() - 0.49) * 0.003);
   row.flash = next >= row.price ? 'up' : 'down';
   row.flashKey++;
@@ -83,13 +88,14 @@ onMounted(() => {
       tick();
       count++;
     }
-    timer = setTimeout(loop, 180 + Math.random() * 500);
+    timer = setTimeout(loop, 1600 + Math.random() * 1400);
   };
   loop();
+  // average over 5 s, since a tick or none per second reads as 0/1 noise
   const meter = setInterval(() => {
-    rate.value = count;
+    rate.value = Math.round((count / 5) * 10) / 10;
     count = 0;
-  }, 1000);
+  }, 5000);
   onBeforeUnmount(() => {
     clearTimeout(timer);
     clearInterval(meter);

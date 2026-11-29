@@ -63,10 +63,10 @@ tr:last-child td {
 }
 
 .flash-up {
-  animation: flash-up 0.9s;
+  animation: flash-up 1.4s ease-out;
 }
 .flash-down {
-  animation: flash-down 0.9s;
+  animation: flash-down 1.4s ease-out;
 }
 
 .note {
@@ -78,12 +78,12 @@ tr:last-child td {
 
 @keyframes flash-up {
   from {
-    background: color-mix(in oklab, var(--up) 28%, transparent);
+    background: color-mix(in oklab, var(--up) 18%, transparent);
   }
 }
 @keyframes flash-down {
   from {
-    background: color-mix(in oklab, var(--down) 28%, transparent);
+    background: color-mix(in oklab, var(--down) 18%, transparent);
   }
 }
 
