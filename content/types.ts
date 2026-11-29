@@ -37,6 +37,7 @@ export interface Content {
     ctaWork: string;
     ctaSource: string;
     ctaCv: string;
+    photoAlt: string;
     stats: { value: number; suffix?: string; label: string }[];
   };
   tech: string[];

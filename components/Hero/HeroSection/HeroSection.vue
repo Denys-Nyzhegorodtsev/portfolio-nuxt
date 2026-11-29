@@ -4,14 +4,20 @@
     <VectorField :radius="160" />
 
     <div class="wrap">
-      <div class="status"><span class="dot" />{{ c.hero.status }}</div>
+      <div class="intro">
+        <div class="text">
+          <div class="status"><span class="dot" />{{ c.hero.status }}</div>
 
-      <h1>
-        <span class="line"><span>{{ c.hero.first }}</span></span>
-        <span class="line"><span class="grad">{{ c.hero.last }}</span></span>
-      </h1>
+          <h1>
+            <span class="line"><span>{{ c.hero.first }}</span></span>
+            <span class="line"><span class="grad">{{ c.hero.last }}</span></span>
+          </h1>
 
-      <TypedRole :words="c.hero.roles" />
+          <TypedRole :words="c.hero.roles" />
+        </div>
+
+        <HeroPortrait :alt="c.hero.photoAlt" />
+      </div>
 
       <!-- eslint-disable-next-line vue/no-v-html -- trusted copy from content/*.ts -->
       <p class="lead" v-html="c.hero.lead" />

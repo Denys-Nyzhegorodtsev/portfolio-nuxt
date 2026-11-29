@@ -16,6 +16,23 @@
   }
 }
 
+// name on the left, portrait on the right; the portrait moves on top on narrow screens
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+
+  @media (max-width: 1080px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+
+    > :last-child {
+      order: -1;
+    }
+  }
+}
+
 .status {
   display: inline-flex;
   align-items: center;

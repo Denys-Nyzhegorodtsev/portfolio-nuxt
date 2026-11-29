@@ -1,0 +1,33 @@
+<template>
+  <figure class="portrait" data-inspect="portrait">
+    <div class="frame">
+      <picture>
+        <source type="image/avif" :srcset="srcset('avif')" :sizes="SIZES" >
+        <source type="image/webp" :srcset="srcset('webp')" :sizes="SIZES" >
+        <img
+          src="/images/me/me-720.webp"
+          :alt="alt"
+          width="720"
+          height="900"
+          fetchpriority="high"
+          decoding="async"
+        >
+      </picture>
+    </div>
+    <figcaption class="tag" aria-hidden="true"><span class="dot" />~/me.avif</figcaption>
+  </figure>
+</template>
+
+<script setup lang="ts">
+/**
+ * The owner's portrait: a 4:5 crop in a gradient frame that matches the name,
+ * with a soft glow behind it. AVIF with a WebP fallback, two widths each.
+ */
+defineProps<{ alt: string }>();
+
+/** Rendered width: ~170 px on phones, up to ~330 px next to the name. */
+const SIZES = '(max-width: 1080px) 180px, 330px';
+const srcset = (ext: 'avif' | 'webp') => `/images/me/me-360.${ext} 360w, /images/me/me-720.${ext} 720w`;
+</script>
+
+<style scoped lang="scss" src="./HeroPortrait.scss"></style>

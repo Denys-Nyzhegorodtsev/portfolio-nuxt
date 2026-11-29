@@ -23,6 +23,7 @@ export const blocks: Record<string, InspectBlock> = {
   nav: { name: 'SiteNav', files: ['components/SiteNav/SiteNav.vue', 'components/SiteNav/SiteNav.scss', 'components/ThemeSwitcher/ThemeSwitcher.vue', 'components/ThemeSwitcher/ThemeSwitcher.scss', 'components/LangSwitcher/LangSwitcher.vue'] },
   framework: { name: 'FrameworkSwitcher', files: ['components/FrameworkSwitcher/FrameworkSwitcher.vue', 'components/FrameworkSwitcher/FrameworkSwitcher.scss', 'composables/useFramework.ts', 'app.config.ts'] },
   hero: { name: 'HeroSection', files: ['components/Hero/HeroSection/HeroSection.vue', 'components/Hero/HeroSection/HeroSection.scss', 'components/Hero/VectorField/VectorField.vue', 'components/Hero/VectorField/VectorField.scss'] },
+  portrait: { name: 'HeroPortrait', files: ['components/Hero/HeroPortrait/HeroPortrait.vue', 'components/Hero/HeroPortrait/HeroPortrait.scss'] },
   typing: { name: 'TypedRole', files: ['components/Hero/TypedRole/TypedRole.vue', 'components/Hero/TypedRole/TypedRole.scss', 'composables/useTypingEffect.ts'] },
   button: { name: 'MagneticButton', files: ['components/MagneticButton/MagneticButton.vue', 'components/MagneticButton/MagneticButton.scss', 'composables/useMagnetic.ts'] },
   stats: { name: 'HeroStats', files: ['components/Hero/HeroStats/HeroStats.vue', 'components/Hero/HeroStats/HeroStats.scss', 'composables/useCountUp.ts'] },
