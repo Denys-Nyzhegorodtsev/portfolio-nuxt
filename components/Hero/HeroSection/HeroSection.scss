@@ -1,8 +1,8 @@
 .hero {
   position: relative;
   overflow: hidden;
-  // less air on top on phones, where the header already takes room
-  padding-block: clamp(1.75rem, 11vw - 1.5rem, 7rem) clamp(3rem, 7vw, 5rem);
+  // just enough air under the header: 28 px on phones, 64 px on wide screens
+  padding-block: clamp(1.75rem, 6vw - 1rem, 4rem) clamp(3rem, 7vw, 5rem);
   isolation: isolate;
 
   // fade the field into the page below
