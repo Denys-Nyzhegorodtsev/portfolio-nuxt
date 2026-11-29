@@ -27,7 +27,7 @@ export const blocks: Record<string, InspectBlock> = {
   button: { name: 'MagneticButton', files: ['components/MagneticButton/MagneticButton.vue', 'components/MagneticButton/MagneticButton.scss', 'composables/useMagnetic.ts'] },
   stats: { name: 'HeroStats', files: ['components/Hero/HeroStats/HeroStats.vue', 'components/Hero/HeroStats/HeroStats.scss', 'composables/useCountUp.ts'] },
   marquee: { name: 'TechMarquee', files: ['components/TechMarquee/TechMarquee.vue', 'components/TechMarquee/TechMarquee.scss'] },
-  converter: { name: 'ConverterDemo', files: ['components/SvgForce/ConverterDemo/ConverterDemo.vue', 'components/SvgForce/ConverterDemo/ConverterDemo.scss', 'components/SvgForce/ConverterDemo/snippets.ts', 'utils/highlight.ts'] },
+  converter: { name: 'ConverterDemo', files: ['components/SvgForce/ConverterDemo/ConverterDemo.vue', 'components/SvgForce/ConverterDemo/ConverterDemo.scss', 'components/SvgForce/ConverterDemo/snippets.ts', 'components/SvgForce/IconPreview/IconPreview.vue', 'composables/useTypedCode.ts'] },
   svgforce: { name: 'SvgForceSection', files: ['components/SvgForce/SvgForceSection/SvgForceSection.vue', 'components/SvgForce/SvgForceSection/SvgForceSection.scss'] },
   work: { name: 'WorkSection', files: ['components/Work/WorkSection/WorkSection.vue', 'components/Work/WorkSection/WorkSection.scss', 'content/en.ts'] },
   card: { name: 'ProjectCard', files: ['components/Work/ProjectCard/ProjectCard.vue', 'components/Work/ProjectCard/ProjectCard.scss', 'composables/useTilt.ts'] },

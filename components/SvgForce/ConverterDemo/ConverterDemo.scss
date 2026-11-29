@@ -47,35 +47,62 @@
 // Longer snippets scroll inside the code area.
 .body {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-columns: 170px minmax(0, 1fr);
   height: 440px;
 }
 
 // checkerboard behind the icon, like a design tool
 .preview {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-right: 1px solid var(--line);
   padding: 1rem;
   background:
     linear-gradient(45deg, var(--surface-2) 25%, transparent 25%, transparent 75%, var(--surface-2) 75%) 0 0 / 16px 16px,
     linear-gradient(45deg, var(--surface-2) 25%, transparent 25%, transparent 75%, var(--surface-2) 75%) 8px 8px / 16px 16px;
 
-  svg {
-    width: 96px;
-    height: 96px;
-    filter: drop-shadow(0 10px 24px color-mix(in oklab, var(--accent-2) 40%, transparent));
-  }
+  flex-direction: column;
+  gap: 1rem;
+}
 
-  .stroke {
-    stroke-dasharray: 300;
-    stroke-dashoffset: 300;
-    animation: draw 2.4s cubic-bezier(0.6, 0.1, 0.2, 1) forwards;
-  }
+// caption and arrows under the icon
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 100%;
+}
 
-  .fill {
-    opacity: 0;
-    animation: fade 0.8s 1.6s forwards;
+.caption {
+  font: 500 0.66rem var(--font-mono);
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.15rem 0.4rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.nav {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 1rem var(--font-mono);
+  line-height: 1;
+  padding: 0.1rem 0.2rem;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    color: var(--fg);
+  }
+  &:disabled {
+    opacity: 0.3;
+    cursor: default;
   }
 }
 
@@ -133,8 +160,8 @@
 @media (max-width: 520px) {
   .body {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 140px minmax(0, 1fr);
-    height: 520px;
+    grid-template-rows: 200px minmax(0, 1fr);
+    height: 600px;
   }
   .preview {
     border-right: 0;
@@ -142,14 +169,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .preview .stroke { stroke-dashoffset: 0; }
-  .preview .fill { opacity: 1; }
-}
-
 @keyframes spin {
   to { --ang: 360deg; }
-}
-@keyframes fade {
-  to { opacity: 1; }
 }

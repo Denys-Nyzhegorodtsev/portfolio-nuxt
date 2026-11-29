@@ -2,43 +2,38 @@
   <div
     class="conv"
     data-inspect="converter"
-    @pointerenter="pause"
-    @pointerleave="resume"
-    @focusin="pause"
-    @focusout="resume"
+    @pointerenter="paused = true"
+    @pointerleave="paused = false"
+    @focusin="paused = true"
+    @focusout="paused = false"
   >
     <div class="inner">
-      <div class="bar"><i /><i /><i /><span class="url">svgforce.dev / convert</span></div>
+      <div class="bar"><i /><i /><i /><span class="url">svgforce.dev / generator</span></div>
       <div class="body">
         <div class="preview">
-          <svg viewBox="0 0 100 100" role="img" :aria-label="previewLabel">
-            <defs>
-              <linearGradient id="conv-g1" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="var(--accent)" />
-                <stop offset="1" stop-color="var(--accent-2)" />
-              </linearGradient>
-            </defs>
-            <path class="fill" d="M50 10 88 32v36L50 90 12 68V32z" fill="url(#conv-g1)" opacity=".9" />
-            <path class="stroke" d="M50 10 88 32v36L50 90 12 68V32z" fill="none" stroke="var(--fg)" stroke-width="2.5" stroke-linejoin="round" />
-            <path class="stroke" d="M50 30v40M33 40l17 10 17-10" fill="none" stroke="var(--bg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
+          <IconPreview v-bind="step.props" :label="previewLabel" />
+          <div class="steps">
+            <button type="button" class="nav" :aria-label="'Previous'" :disabled="tab === 'svg'" @click="go(-1)">‹</button>
+            <span class="caption">{{ tab === 'svg' ? 'source' : step.label }}</span>
+            <button type="button" class="nav" :aria-label="'Next'" @click="go(1)">›</button>
+          </div>
         </div>
         <div class="code-col">
           <div class="tabs" role="tablist">
             <button
-              v-for="s in snippets"
-              :key="s.id"
+              v-for="f in FILES"
+              :key="f.id"
               class="tab"
               role="tab"
               type="button"
-              :aria-selected="s.id === active"
-              @click="pick(s.id)"
+              :aria-selected="f.id === tab"
+              @click="pickTab(f.id)"
             >
-              {{ s.file }}
+              {{ f.file }}
             </button>
           </div>
           <!-- eslint-disable-next-line vue/no-v-html -- output of highlight(), which escapes input -->
-          <pre class="code"><code v-html="html" /><span v-if="typing" class="caret" /></pre>
+          <pre ref="pre" class="code"><code v-html="html" /></pre>
         </div>
       </div>
     </div>
@@ -46,79 +41,111 @@
 </template>
 
 <script setup lang="ts">
-import { snippets, autoplayOrder } from './snippets';
+/**
+ * Tells the SVGForce story on a loop:
+ * the raw SVG → the icon as a component → its props changing step by step.
+ * The code "types" each change and the preview follows when it's done.
+ * Hover pauses the loop; clicking a tab or an arrow takes manual control.
+ */
+import { FILES, RAW_SVG, STEPS, usageCode } from './snippets';
 
 defineProps<{ previewLabel: string }>();
 
-const active = ref('react');
-const shown = ref(snippets.find((s) => s.id === 'react')!.code);
-const typing = ref(false);
+type Tab = (typeof FILES)[number]['id'];
+
+const tab = ref<Tab>('tsx');
+const stepIndex = ref(0);
+const step = computed(() => STEPS[stepIndex.value]);
+const paused = ref(false);
 const prismReady = ref(false);
+const pre = ref<HTMLElement | null>(null);
 
-const current = computed(() => snippets.find((s) => s.id === active.value)!);
-// re-highlight when Prism finishes loading
-const html = computed(() => (prismReady.value, highlight(shown.value, current.value.lang)));
+const code = useTypedCode(usageCode(STEPS[0].props));
+const lang = computed(() => FILES.find((f) => f.id === tab.value)!.lang);
 
-let job = 0;
-let autoplay = true; // turned off for good once a tab is clicked
-let paused = false; // while the pointer or keyboard focus is on the demo
-let timer: ReturnType<typeof setTimeout> | undefined;
+// highlight, then turn the caret marker into a blinking caret
+const html = computed(
+  () => (prismReady.value, highlight(code.text.value, lang.value).replace(CARET, '<span class="caret"></span>')),
+);
 
-/** Shows a snippet, "typing" it out a few characters per frame. */
-const show = (id: string, animate = true) => {
-  active.value = id;
-  const code = current.value.code;
-  const mine = ++job;
-  if (!animate || prefersReducedMotion()) {
-    shown.value = code;
-    return;
+let autoplay = true;
+
+/** Waits `ms` of visible, un-hovered time. Resolves false if autoplay stopped. */
+const wait = (ms: number) =>
+  new Promise<boolean>((resolve) => {
+    let left = ms;
+    const tick = () => {
+      if (!autoplay) return resolve(false);
+      if (!paused.value && !document.hidden) left -= 100;
+      if (left <= 0) resolve(true);
+      else setTimeout(tick, 100);
+    };
+    setTimeout(tick, 100);
+  });
+
+const showSvg = async (animate = true) => {
+  tab.value = 'svg';
+  stepIndex.value = 0;
+  await code.to('', { instant: true });
+  await code.to(RAW_SVG, { cps: 900, instant: !animate });
+};
+
+const showStep = async (i: number, { fresh = false } = {}) => {
+  if (fresh || tab.value !== 'tsx') {
+    tab.value = 'tsx';
+    await code.to('', { instant: true });
   }
-  let n = 0;
-  typing.value = true;
-  const tick = () => {
-    if (mine !== job) return;
-    n = Math.min(code.length, n + 9);
-    shown.value = code.slice(0, n);
-    if (n < code.length) requestAnimationFrame(tick);
-    else typing.value = false;
-  };
-  tick();
+  await code.to(usageCode(STEPS[i].props), { cps: fresh ? 160 : 45 });
+  stepIndex.value = i; // the preview changes once the code is written
 };
 
-/** Rotates to the next tab every 6 s, unless paused or stopped. */
-const schedule = () => {
-  clearTimeout(timer);
-  if (!autoplay || paused || prefersReducedMotion()) return;
-  timer = setTimeout(() => {
-    if (!document.hidden) {
-      const i = autoplayOrder.indexOf(active.value);
-      show(autoplayOrder[(i + 1) % autoplayOrder.length]);
+const loop = async () => {
+  while (autoplay) {
+    await showSvg();
+    if (!(await wait(3500))) return;
+    await showStep(0, { fresh: true });
+    if (!(await wait(2500))) return;
+    for (let i = 1; i < STEPS.length; i++) {
+      if (!autoplay) return;
+      await showStep(i);
+      if (!(await wait(i === STEPS.length - 1 ? 5000 : 2600))) return;
     }
-    schedule();
-  }, 6000);
+  }
 };
 
-const pause = () => {
-  paused = true;
-  clearTimeout(timer);
-};
-const resume = () => {
-  paused = false;
-  schedule(); // a full 6 s again after the pointer leaves
+/** Any click on the demo hands control to the visitor. */
+const stop = () => {
+  autoplay = false;
 };
 
-const pick = (id: string) => {
-  autoplay = false; // a click stops the rotation
-  clearTimeout(timer);
-  show(id);
+const pickTab = (id: Tab) => {
+  stop();
+  if (id === 'svg') showSvg(false);
+  else showStep(stepIndex.value, { fresh: true });
 };
+
+const go = (dir: 1 | -1) => {
+  stop();
+  if (tab.value === 'svg') return showStep(0, { fresh: true });
+  showStep((stepIndex.value + dir + STEPS.length) % STEPS.length);
+};
+
+// keep the cursor in view while long code is typed
+watch(code.text, () => {
+  const el = pre.value?.querySelector('.caret') as HTMLElement | null;
+  if (el && pre.value) {
+    const top = el.offsetTop - pre.value.clientHeight / 2;
+    pre.value.scrollTop = Math.max(0, top);
+  }
+});
 
 onMounted(async () => {
   await loadPrism();
   prismReady.value = true;
-  schedule();
+  if (prefersReducedMotion()) return;
+  setTimeout(loop, 1500);
 });
-onBeforeUnmount(() => clearTimeout(timer));
+onBeforeUnmount(stop);
 </script>
 
 <style scoped lang="scss" src="./ConverterDemo.scss"></style>
