@@ -47,7 +47,7 @@ const ua: Content = {
     ],
   },
   tech: [
-    'React', 'Next.js', 'TypeScript', 'Angular', 'React Native', 'Node.js',
+    'React', 'Next.js', 'TypeScript', 'SCSS', 'Angular', 'React Native', 'Node.js',
     'Fastify', 'PostgreSQL', 'Prisma', 'WebSocket', 'Redux', 'Design Tokens', 'Jest',
     'Cloudflare R2', 'Docker', 'Figma',
   ],
@@ -70,7 +70,7 @@ const ua: Content = {
     text: 'Здебільшого з першого коміту: архітектура, бібліотека компонентів і контракт із бекенд-командою.',
     projects: [
       {
-        name: 'Voll · rz-playex',
+        name: 'Voll',
         when: '2024 – 2025',
         role: 'Senior Frontend Engineer, єдиний на фронтенді',
         text: 'Платформа на Next.js, від порожнього репозиторію до продакшну. Я обрав архітектуру, зібрав бібліотеку компонентів на дизайн-токенах із Figma й узгодив контракти API з бекенд-командою.',

@@ -47,7 +47,7 @@ const en: Content = {
     ],
   },
   tech: [
-    'React', 'Next.js', 'TypeScript', 'Angular', 'React Native', 'Node.js',
+    'React', 'Next.js', 'TypeScript', 'SCSS', 'Angular', 'React Native', 'Node.js',
     'Fastify', 'PostgreSQL', 'Prisma', 'WebSocket', 'Redux', 'Design Tokens', 'Jest',
     'Cloudflare R2', 'Docker', 'Figma',
   ],
@@ -70,7 +70,7 @@ const en: Content = {
     text: 'Mostly from the first commit: setting up the architecture, the component library and the contract with the backend team.',
     projects: [
       {
-        name: 'Voll · rz-playex',
+        name: 'Voll',
         when: '2024 – 2025',
         role: 'Senior Frontend Engineer, sole frontend',
         text: 'Next.js platform built from an empty repo to production. I chose the architecture, set up the component library on Figma design tokens, and agreed API contracts with the backend team.',
