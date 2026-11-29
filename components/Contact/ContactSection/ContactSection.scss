@@ -145,4 +145,25 @@
       right: 0.6rem;
     }
   }
+
+  // the CV buttons go on their own row, so "Download CV" keeps one line
+  .cv {
+    flex-wrap: wrap;
+
+    small {
+      white-space: nowrap;
+    }
+  }
+
+  .cv-files {
+    flex-basis: 100%;
+    margin-left: 0;
+    justify-content: stretch;
+
+    .copy {
+      flex: 1;
+      text-align: center;
+      white-space: nowrap;
+    }
+  }
 }
