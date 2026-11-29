@@ -56,12 +56,13 @@ h1 {
   overflow: hidden;
   padding-bottom: 0.06em;
 
-  > span {
+  // only the name itself: the avatar next to it has its own display and animation
+  > span:first-child {
     display: inline-block;
     animation: rise 1s var(--ease-out) both;
   }
 
-  &:nth-child(2) > span {
+  &:nth-child(2) > span:first-child {
     animation-delay: 0.12s;
   }
 }
