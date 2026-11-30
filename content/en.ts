@@ -138,7 +138,13 @@ const en: Content = {
     cv: 'Download CV',
     text: "I'm happy to own a feature across the whole stack, or to set up a frontend from nothing and pair with your backend team.",
   },
-  footer: { rights: 'Denys Nyzhehorodtsev', built: 'Built with Nuxt 4, Vue 3 and SCSS' },
+  footer: {
+    rights: 'Denys Nyzhehorodtsev',
+    built: 'Built with Nuxt 4, Vue 3 and SCSS',
+    tagline: 'Senior frontend & full stack engineer. Open to remote roles.',
+    contacts: 'Contacts',
+    framework: 'This site in',
+  },
 };
 
 export default en;

@@ -138,7 +138,13 @@ const ua: Content = {
     cv: 'Завантажити CV',
     text: 'Охоче візьму фічу на весь стек або зберу фронтенд з нуля й працюватиму в парі з вашою бекенд-командою.',
   },
-  footer: { rights: 'Денис Нижегородцев', built: 'Зроблено на Nuxt 4, Vue 3 і SCSS' },
+  footer: {
+    rights: 'Денис Нижегородцев',
+    built: 'Зроблено на Nuxt 4, Vue 3 і SCSS',
+    tagline: 'Senior frontend і full stack інженер. Відкритий до віддаленої роботи.',
+    contacts: 'Контакти',
+    framework: 'Цей сайт на',
+  },
 };
 
 export default ua;

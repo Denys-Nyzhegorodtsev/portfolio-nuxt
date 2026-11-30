@@ -77,5 +77,5 @@ export interface Content {
     cv: string;
     text: string;
   };
-  footer: { rights: string; built: string };
+  footer: { rights: string; built: string; tagline: string; contacts: string; framework: string };
 }
