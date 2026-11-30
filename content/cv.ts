@@ -3,12 +3,12 @@
 export const CV_FILES = [
   {
     label: 'Senior Frontend',
-    href: '/docs/Denys-Nyzhehorodtsev-Senior-Frontend-CV.pdf',
-    download: 'Denys Nyzhehorodtsev — Front End Developer CV.pdf',
+    href: '/docs/Denys-Nyzhehorodtsev-Frontend-Developer-CV.pdf',
+    download: 'Denys Nyzhehorodtsev — Frontend Developer CV.pdf',
   },
   {
-    label: 'Full Stack',
-    href: '/docs/Denys-Nyzhehorodtsev-Full-Stack-CV.pdf',
-    download: 'Denys Nyzhehorodtsev — Full Stack Developer CV.pdf',
+    label: 'Fullstack',
+    href: '/docs/Denys-Nyzhehorodtsev-Fullstack-Developer-CV.pdf',
+    download: 'Denys Nyzhehorodtsev — Fullstack Developer CV.pdf',
   },
 ] as const;

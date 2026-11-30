@@ -21,7 +21,7 @@ useHead(() => ({
 }));
 
 useSeoMeta({
-  ogTitle: 'Denys Nyzhehorodtsev · Senior Frontend & Full Stack Engineer',
+  ogTitle: 'Denys Nyzhehorodtsev · Senior Frontend & Fullstack Engineer',
   ogDescription: () => c.value.svgforce.text,
   ogType: 'website',
 });
