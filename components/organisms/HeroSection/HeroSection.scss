@@ -55,14 +55,24 @@ h1 {
   }
 }
 
-// on narrow screens the avatar sits on the first name's line, its right edge
-// lined up with the end of the surname, so the heading is only as wide as the name
-@media (max-width: 1080px) {
+// on tablets the avatar sits to the right of the whole name, centred on its two lines
+@media (min-width: 481px) and (max-width: 1080px) {
   h1 {
+    position: relative;
     width: fit-content;
-    max-width: 100%;
   }
 
+  .first .avatar-wrap {
+    position: absolute;
+    inset-block: 0;
+    left: calc(100% + 0.25em);
+    display: flex;
+    align-items: center;
+  }
+}
+
+// on phones the surname leaves no room there: the right edge of the first name's line
+@media (max-width: 480px) {
   .first {
     display: flex;
     align-items: center;
