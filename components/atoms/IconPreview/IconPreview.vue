@@ -28,7 +28,7 @@
  * Renders the demo heart the way an SVGForce <Icon> would with these props,
  * so the preview changes as the code in ConverterDemo changes.
  */
-import type { IconProps } from '../ConverterDemo/snippets';
+import type { IconProps } from '~/content/snippets';
 
 const props = defineProps<IconProps & { label: string }>();
 

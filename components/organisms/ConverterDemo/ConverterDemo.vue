@@ -48,7 +48,7 @@
  * Hover pauses the loop; clicking a tab or an arrow takes manual control,
  * and the loop picks up from there once the pointer (or focus) leaves.
  */
-import { FILES, RAW_SVG, STEPS, usageCode } from './snippets';
+import { FILES, RAW_SVG, STEPS, usageCode } from '~/content/snippets';
 
 defineProps<{ previewLabel: string }>();
 
