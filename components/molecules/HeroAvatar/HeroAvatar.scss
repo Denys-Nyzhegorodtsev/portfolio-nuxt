@@ -111,11 +111,6 @@
   background: var(--surface);
   color: var(--fg);
   box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.5);
-
-  svg {
-    width: 18px;
-    height: 18px;
-  }
 }
 
 @keyframes pop {

@@ -12,15 +12,13 @@
           <ul class="socials">
             <li>
               <a :href="`mailto:${EMAIL}`" :title="EMAIL">
-                <!-- eslint-disable-next-line vue/no-v-html -- static icon paths from content/contacts.ts -->
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" v-html="EMAIL_ICON" />
+                <AppIcon name="email" />
                 <span>{{ EMAIL }}</span>
               </a>
             </li>
             <li v-for="l in LINKS" :key="l.label">
               <a :href="l.href" target="_blank" rel="noopener" :title="l.label">
-                <!-- eslint-disable-next-line vue/no-v-html -- static icon paths from content/contacts.ts -->
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" v-html="l.icon" />
+                <AppIcon :name="l.icon" />
                 <span>{{ l.handle }}</span>
               </a>
             </li>
@@ -42,7 +40,7 @@
 </template>
 
 <script setup lang="ts">
-import { EMAIL, EMAIL_ICON, LINKS } from '~/content/contacts';
+import { EMAIL, LINKS } from '~/content/contacts';
 
 const c = useContent();
 const year = new Date().getFullYear();

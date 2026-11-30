@@ -30,15 +30,11 @@
         <MagneticButton variant="primary" href="#work">{{ c.hero.ctaWork }}</MagneticButton>
         <MagneticButton href="https://svgforce.dev" external>svgforce.dev ↗</MagneticButton>
         <MagneticButton :href="cv.href" :download="cv.download">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-          </svg>
+          <AppIcon name="download" />
           {{ c.hero.ctaCv }}
         </MagneticButton>
         <MagneticButton data-inspect-toggle @click.stop="open('hero')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m8 7-5 5 5 5M16 7l5 5-5 5" />
-          </svg>
+          <AppIcon name="code" />
           {{ c.hero.ctaSource }}
         </MagneticButton>
       </div>
