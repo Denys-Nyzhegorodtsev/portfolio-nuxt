@@ -38,7 +38,7 @@ Colours, labels, links and states come in as props; only the outer layout
 ## Three builds, one design
 
 The same site exists in Nuxt, Next and Angular, each as its own project.
-The switcher in the nav links between them and keeps the path, language and
+The switcher in the nav links between them and keeps the language, not the
 section. Inspect mode in each build shows that build's own code.
 
 To keep them interchangeable, every build follows the same contract:
