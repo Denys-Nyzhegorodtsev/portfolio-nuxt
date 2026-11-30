@@ -7,7 +7,7 @@
           <NavLink :href="`#${id}`" :label="c.nav[id]" />
         </li>
       </ul>
-      <FrameworkSwitcher class="switch" :label="c.ui.framework" :soon-label="c.ui.soon" :here-label="c.ui.here" />
+      <FrameworkSwitcher class="switch" :label="c.ui.framework" :here-label="c.ui.here" />
       <div class="tools">
         <InspectToggle :label="c.ui.inspect" :title="c.ui.inspectTitle" />
         <LangSwitcher :label="c.ui.language" />

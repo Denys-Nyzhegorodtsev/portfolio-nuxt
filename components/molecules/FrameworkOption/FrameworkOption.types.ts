@@ -7,8 +7,7 @@ export interface FrameworkOptionProps {
   label: string;
   /** This build */
   active?: boolean;
-  /** Where the other build lives; without it the button says "soon" */
+  /** Where the other build lives; this build has no link */
   href?: string;
-  soonLabel: string;
   title?: string;
 }

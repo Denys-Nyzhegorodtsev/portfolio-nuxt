@@ -23,7 +23,6 @@ const en: Content = {
     minimize: 'Minimise',
     maximize: 'Zoom',
     framework: 'Framework',
-    soon: 'soon',
     here: 'You are here',
     pressI: 'Press I to read the source of any block',
   },

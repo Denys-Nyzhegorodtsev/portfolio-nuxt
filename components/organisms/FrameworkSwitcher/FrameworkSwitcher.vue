@@ -8,13 +8,15 @@
       :active="f.active"
       :href="f.href"
       :title="f.title"
-      :soon-label="soonLabel"
     />
   </div>
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{ label: string; soonLabel: string; hereLabel: string }>();
+// Types
+import type { FrameworkSwitcherProps } from './FrameworkSwitcher.types';
+
+const props = defineProps<FrameworkSwitcherProps>();
 
 const { list, current } = useFramework();
 const route = useRoute();
@@ -25,8 +27,8 @@ const linkTo = (base: string) => base.replace(/\/$/, '') + route.fullPath;
 const options = computed(() =>
   list.value.map((f) => {
     const active = f.id === current.value.id;
-    const href = !active && f.url ? linkTo(f.url) : undefined;
-    const title = active ? `${props.hereLabel}: ${f.label}` : href ? f.label : `${f.label}: ${props.soonLabel}`;
+    const href = active ? undefined : linkTo(f.url);
+    const title = active ? `${props.hereLabel}: ${f.label}` : f.label;
     return { ...f, active, href, title };
   }),
 );

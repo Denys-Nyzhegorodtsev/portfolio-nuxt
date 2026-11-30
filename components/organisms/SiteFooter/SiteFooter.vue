@@ -17,7 +17,7 @@
         </FooterColumn>
 
         <FooterColumn :title="c.footer.framework">
-          <FrameworkSwitcher :label="c.ui.framework" :soon-label="c.ui.soon" :here-label="c.ui.here" />
+          <FrameworkSwitcher :label="c.ui.framework" :here-label="c.ui.here" />
         </FooterColumn>
       </div>
 

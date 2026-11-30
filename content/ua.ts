@@ -23,7 +23,6 @@ const ua: Content = {
     minimize: 'Згорнути',
     maximize: 'Розгорнути',
     framework: 'Фреймворк',
-    soon: 'скоро',
     here: 'Ви тут',
     pressI: 'Натисніть I, щоб побачити код будь-якого блоку',
   },
