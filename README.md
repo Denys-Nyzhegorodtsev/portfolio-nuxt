@@ -15,7 +15,7 @@ npm test           # checks the Inspect registry and the atomic layers
 | Path | What |
 | --- | --- |
 | `content/en.ts`, `content/ua.ts` | All page copy, English and Ukrainian (`/` and `/ua`) |
-| `components/atoms/` | Smallest parts, driven by props: `ColorDot` (colour, size), `AppIcon` (name), `SoonBadge`, `TechChip`, `MiniButton`, `IconButton`… |
+| `components/atoms/` | Smallest parts, driven by props: `ColorDot` (colour, size), `AppIcon` (name), `FrameworkLogo`, `TechChip`, `MiniButton`, `IconButton`… |
 | `components/molecules/` | Small groups of atoms: `FrameworkOption`, `StatCard`, `SkillCard`, `ContactCard`, `SocialLink`… |
 | `components/organisms/` | Page sections and big blocks: `SiteNav`, `HeroSection`, `ConverterDemo`, `SiteFooter`… |
 | `components/organisms/InspectPanel/` | Inspect mode (key **I**): outlines a block and shows its source |
@@ -37,7 +37,7 @@ Colours, labels, links and states come in as props; only the outer layout
 
 ## Three builds, one design
 
-The same site will exist in Nuxt, Next and Angular, each as its own project.
+The same site exists in Nuxt, Next and Angular, each as its own project.
 The switcher in the nav links between them and keeps the path, language and
 section. Inspect mode in each build shows that build's own code.
 
@@ -50,11 +50,4 @@ To keep them interchangeable, every build follows the same contract:
    `#svgforce`, `#work`, `#skills`, `#contact`.
 3. The same copy: `content/en.ts` and `content/ua.ts` can be copied as is.
 
-When the Angular build is deployed, set its address and redeploy:
-
-```bash
-NUXT_PUBLIC_FRAMEWORK_URLS_ANGULAR=https://angular.example.dev \
-npm run generate
-```
-
-Until then the switcher shows it as "soon". Next already has its address in `app.config.ts`.
+The addresses of the builds are in `app.config.ts`.

@@ -25,7 +25,6 @@ export interface Content {
     minimize: string;
     maximize: string;
     framework: string;
-    soon: string;
     here: string;
     pressI: string;
   };

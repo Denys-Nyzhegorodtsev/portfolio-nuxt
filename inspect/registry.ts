@@ -41,8 +41,6 @@ export const blocks: Record<string, InspectBlock> = {
     'components/molecules/FrameworkOption/FrameworkOption.scss',
     'components/atoms/FrameworkLogo/FrameworkLogo.vue',
     'components/atoms/FrameworkLogo/FrameworkLogo.scss',
-    'components/atoms/SoonBadge/SoonBadge.vue',
-    'components/atoms/SoonBadge/SoonBadge.scss',
     'composables/useFramework.ts',
     'app.config.ts',
   ] },
