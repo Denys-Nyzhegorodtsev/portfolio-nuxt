@@ -6,7 +6,7 @@
     <div class="wrap">
       <div class="intro">
         <div class="text">
-          <div class="status"><span class="dot" />{{ c.hero.status }}</div>
+          <StatusPill>{{ c.hero.status }}</StatusPill>
 
           <!-- named explicitly: the avatar button inside would otherwise join the name -->
           <h1 :aria-label="`${c.hero.first} ${c.hero.last}`">

@@ -1,7 +1,7 @@
 <template>
   <div class="ticker" data-inspect="ticker">
     <div class="head">
-      <span class="ws"><span class="dot" />{{ connected }}</span>
+      <span class="ws"><ColorDot color="var(--up)" pulse="var(--up)" />{{ connected }}</span>
       <span>{{ rate }} msg/s</span>
     </div>
     <table>

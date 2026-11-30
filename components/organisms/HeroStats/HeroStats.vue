@@ -1,17 +1,11 @@
 <template>
   <div class="stats" data-inspect="stats">
-    <div v-for="(s, i) in stats" :key="s.label" class="stat">
-      <b>{{ counters[i]?.value }}<em v-if="s.suffix">{{ s.suffix }}</em></b>
-      <span class="lbl">{{ s.label }}</span>
-    </div>
+    <StatCard v-for="s in stats" :key="s.label" :value="s.value" :suffix="s.suffix" :label="s.label" />
   </div>
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{ stats: { value: number; suffix?: string; label: string }[] }>();
-
-// one counter per stat; values never change after load
-const counters = props.stats.map((s) => useCountUp(s.value));
+defineProps<{ stats: { value: number; suffix?: string; label: string }[] }>();
 </script>
 
 <style scoped lang="scss" src="./HeroStats.scss"></style>

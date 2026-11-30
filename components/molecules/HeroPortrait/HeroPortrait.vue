@@ -13,7 +13,7 @@
         >
       </picture>
     </div>
-    <figcaption class="tag" aria-hidden="true"><span class="dot" />~/me.avif</figcaption>
+    <figcaption class="tag" aria-hidden="true"><ColorDot color="var(--accent-3)" :size="6" pulse="var(--up)" />~/me.avif</figcaption>
   </figure>
 </template>
 

@@ -106,14 +106,6 @@ section {
   }
 }
 
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--up);
-  animation: pulse 2s infinite;
-}
-
 .caret {
   display: inline-block;
   width: 0.55em;
@@ -154,14 +146,6 @@ kbd {
     opacity: 1;
     transform: none;
     filter: none;
-  }
-}
-@keyframes pulse {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in oklab, var(--up) 60%, transparent);
-  }
-  100% {
-    box-shadow: 0 0 0 10px transparent;
   }
 }
 @keyframes blink {

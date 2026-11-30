@@ -1,29 +1,35 @@
 <template>
   <div class="fw" role="group" :aria-label="label" data-inspect="framework">
-    <template v-for="f in list" :key="f.id">
-      <!-- this build -->
-      <span v-if="f.id === current.id" class="opt active" aria-current="page" :title="`${hereLabel}: ${f.label}`">
-        <i :class="f.id" />{{ f.label }}
-      </span>
-      <!-- another build that is already deployed: keep the language and the section -->
-      <a v-else-if="f.url" class="opt" :href="linkTo(f.url)" :title="f.label">
-        <i :class="f.id" />{{ f.label }}
-      </a>
-      <!-- not built yet -->
-      <span v-else class="opt soon" aria-disabled="true" :title="`${f.label}: ${soonLabel}`">
-        <i :class="f.id" />{{ f.label }}<sup>{{ soonLabel }}</sup>
-      </span>
-    </template>
+    <FrameworkOption
+      v-for="f in options"
+      :key="f.id"
+      :label="f.label"
+      :color="f.color"
+      :active="f.active"
+      :href="f.href"
+      :title="f.title"
+      :soon-label="soonLabel"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-defineProps<{ label: string; soonLabel: string; hereLabel: string }>();
+const props = defineProps<{ label: string; soonLabel: string; hereLabel: string }>();
 
 const { list, current } = useFramework();
 const route = useRoute();
 
+// links to another build keep the language and the section
 const linkTo = (base: string) => base.replace(/\/$/, '') + route.fullPath;
+
+const options = computed(() =>
+  list.value.map((f) => {
+    const active = f.id === current.value.id;
+    const href = !active && f.url ? linkTo(f.url) : undefined;
+    const title = active ? `${props.hereLabel}: ${f.label}` : href ? f.label : `${f.label}: ${props.soonLabel}`;
+    return { ...f, active, href, title };
+  }),
+);
 </script>
 
 <style scoped lang="scss" src="./FrameworkSwitcher.scss"></style>
