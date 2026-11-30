@@ -16,14 +16,14 @@ export default defineNuxtConfig({
   components: [{ path: '~/components', pathPrefix: false }],
 
   // siteUrl: see SITE_URL above.
-  // frameworkUrls: addresses of the React and Angular builds, for the framework switcher.
+  // frameworkUrls: addresses of the Next and Angular builds, for the framework switcher.
   // Empty means "not built yet". See app.config.ts.
   runtimeConfig: {
     public: {
       siteUrl: SITE_URL,
       frameworkUrls: {
         nuxt: '',
-        react: '',
+        next: '',
         angular: '',
       },
     },

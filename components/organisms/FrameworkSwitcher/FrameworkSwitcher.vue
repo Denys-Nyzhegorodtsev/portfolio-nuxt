@@ -2,9 +2,9 @@
   <div class="fw" role="group" :aria-label="label" data-inspect="framework">
     <FrameworkOption
       v-for="f in options"
+      :id="f.id"
       :key="f.id"
       :label="f.label"
-      :color="f.color"
       :active="f.active"
       :href="f.href"
       :title="f.title"

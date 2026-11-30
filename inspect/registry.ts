@@ -1,6 +1,6 @@
 /**
  * Inspect mode shows the real source of this build (the Nuxt one).
- * The keys below are a contract shared with the React and Angular builds:
+ * The keys below are a contract shared with the Next and Angular builds:
  * the same `data-inspect` key maps to that framework's own files there.
  *
  * Vite's `?raw` query turns every file below into a string at build time.
@@ -39,8 +39,8 @@ export const blocks: Record<string, InspectBlock> = {
     'components/organisms/FrameworkSwitcher/FrameworkSwitcher.scss',
     'components/molecules/FrameworkOption/FrameworkOption.vue',
     'components/molecules/FrameworkOption/FrameworkOption.scss',
-    'components/atoms/ColorDot/ColorDot.vue',
-    'components/atoms/ColorDot/ColorDot.scss',
+    'components/atoms/FrameworkLogo/FrameworkLogo.vue',
+    'components/atoms/FrameworkLogo/FrameworkLogo.scss',
     'components/atoms/SoonBadge/SoonBadge.vue',
     'components/atoms/SoonBadge/SoonBadge.scss',
     'composables/useFramework.ts',
