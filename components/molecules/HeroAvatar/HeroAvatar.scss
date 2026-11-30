@@ -12,6 +12,7 @@
 .avatar {
   position: relative;
   display: block;
+  font-size: inherit; // a button has its own font size; the avatar scales with the name
   width: 0.82em;
   height: 0.82em;
   min-width: 44px;
