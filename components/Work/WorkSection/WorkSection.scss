@@ -1,0 +1,44 @@
+.flush {
+  padding-top: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.earlier {
+  margin-top: 2.5rem;
+  border-top: 1px dashed var(--line);
+  padding-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+
+  div {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  b {
+    font: 600 1.05rem var(--font-display);
+  }
+
+  span {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .when {
+    font: 500 0.78rem var(--font-mono);
+    color: var(--faint);
+  }
+}
+
+@media (max-width: 760px) {
+  .grid,
+  .earlier {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

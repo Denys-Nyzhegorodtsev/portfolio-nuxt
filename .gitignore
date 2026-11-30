@@ -58,3 +58,6 @@ coverage/
 output/
 # Local Netlify folder
 .netlify
+
+# nuxt generate symlink
+dist

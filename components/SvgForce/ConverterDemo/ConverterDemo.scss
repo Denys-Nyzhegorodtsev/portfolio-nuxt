@@ -1,0 +1,174 @@
+// spinning gradient border, drawn by an animated custom property
+@property --ang {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.conv {
+  position: relative;
+  border-radius: 18px;
+  padding: 1px;
+  background: conic-gradient(from var(--ang, 0deg), var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+  animation: spin 6s linear infinite;
+}
+
+.inner {
+  background: var(--surface);
+  border-radius: 17px;
+  overflow: hidden;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+
+  i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    &:nth-child(1) { background: #ff5f57; }
+    &:nth-child(2) { background: #febc2e; }
+    &:nth-child(3) { background: #28c840; }
+  }
+}
+
+.url {
+  margin-left: 0.6rem;
+  font: 400 0.78rem var(--font-mono);
+  color: var(--muted);
+}
+
+// Fixed height, so switching tabs or "typing" code never moves the page.
+// Longer snippets scroll inside the code area.
+.body {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  height: 440px;
+}
+
+// checkerboard behind the icon, like a design tool
+.preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--line);
+  padding: 1rem;
+  background:
+    linear-gradient(45deg, var(--surface-2) 25%, transparent 25%, transparent 75%, var(--surface-2) 75%) 0 0 / 16px 16px,
+    linear-gradient(45deg, var(--surface-2) 25%, transparent 25%, transparent 75%, var(--surface-2) 75%) 8px 8px / 16px 16px;
+
+  flex-direction: column;
+  gap: 1rem;
+}
+
+// caption and arrows under the icon
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 100%;
+}
+
+.caption {
+  font: 500 0.66rem var(--font-mono);
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.15rem 0.4rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.nav {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 1rem var(--font-mono);
+  line-height: 1;
+  padding: 0.1rem 0.2rem;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    color: var(--fg);
+  }
+  &:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+}
+
+.code-col {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0.5rem 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+.tab {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 0.78rem var(--font-mono);
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  white-space: nowrap;
+  position: relative;
+
+  &[aria-selected='true'] {
+    color: var(--fg);
+    background: var(--surface-2);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: var(--accent);
+    }
+  }
+}
+
+.code {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  font: 400 0.8rem / 1.65 var(--font-mono);
+  overflow: auto;
+  white-space: pre;
+  tab-size: 2;
+  min-height: 0;
+}
+
+@media (max-width: 520px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 200px minmax(0, 1fr);
+    height: 600px;
+  }
+  .preview {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@keyframes spin {
+  to { --ang: 360deg; }
+}

@@ -1,0 +1,236 @@
+// Global base styles. Component styles live inside each .vue file.
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 var(--step-0) / 1.6 var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.wrap {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+section {
+  padding-block: clamp(4rem, 10vw, 7.5rem);
+}
+
+.eyebrow {
+  font: 500 var(--step--1) / 1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  &::before {
+    content: '//';
+    color: var(--accent);
+  }
+}
+
+.sec-head {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  max-width: 44rem;
+
+  h2 {
+    font-size: var(--step-3);
+    line-height: 1.08;
+    font-weight: 800;
+  }
+
+  p {
+    color: var(--muted);
+    margin: 0;
+    max-width: 62ch;
+  }
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  font: 500 0.78rem var(--font-mono);
+  padding: 0.3rem 0.6rem;
+  border-radius: 7px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+
+  &:hover {
+    color: var(--fg);
+    border-color: var(--accent-2);
+    transform: translateY(-2px);
+  }
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--up);
+  animation: pulse 2s infinite;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  background: var(--accent);
+  vertical-align: -0.18em;
+  margin-left: 2px;
+  animation: blink 1s steps(2) infinite;
+}
+
+kbd {
+  font: 500 0.72rem var(--font-mono);
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 0 0.3rem;
+  opacity: 0.7;
+}
+
+// Reveal on scroll, where the browser supports scroll-driven animations.
+// Content is visible at rest everywhere else.
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal both linear;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0.001;
+    transform: translateY(40px) scale(0.98);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--up) 60%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+// Syntax tokens (Prism class names)
+.token.comment,
+.token.prolog {
+  color: var(--tok-com);
+  font-style: italic;
+}
+.token.keyword,
+.token.module,
+.token.control-flow,
+.token.important,
+.token.atrule {
+  color: var(--tok-kw);
+}
+.token.function,
+.token.method {
+  color: var(--tok-fn);
+}
+.token.string,
+.token.template-string,
+.token.attr-value,
+.token.url {
+  color: var(--tok-str);
+}
+.token.tag,
+.token.selector,
+.token.class-name {
+  color: var(--tok-tag);
+}
+.token.attr-name,
+.token.property,
+.token.variable,
+.token.builtin {
+  color: var(--tok-attr);
+}
+.token.number,
+.token.boolean,
+.token.constant {
+  color: var(--tok-num);
+}
+.token.punctuation,
+.token.operator {
+  color: var(--tok-punc);
+}
+.token.tag .token.punctuation {
+  color: var(--tok-punc);
+}
+.token.tag .token.class-name {
+  color: var(--tok-fn);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
