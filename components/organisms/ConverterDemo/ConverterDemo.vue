@@ -8,29 +8,15 @@
     @focusout="focusOut"
   >
     <div class="inner">
-      <div class="bar"><i /><i /><i /><span class="url">svgforce.dev / generator</span></div>
+      <WindowBar title="svgforce.dev / generator" />
       <div class="body">
         <div class="preview">
           <IconPreview v-bind="step.props" :label="previewLabel" />
-          <div class="steps">
-            <button type="button" class="nav" :aria-label="'Previous'" :disabled="tab === 'svg'" @click="go(-1)">‹</button>
-            <span class="caption">{{ tab === 'svg' ? 'source' : step.label }}</span>
-            <button type="button" class="nav" :aria-label="'Next'" @click="go(1)">›</button>
-          </div>
+          <StepNav :caption="tab === 'svg' ? 'source' : step.label" :first="tab === 'svg'" @prev="go(-1)" @next="go(1)" />
         </div>
         <div class="code-col">
           <div class="tabs" role="tablist">
-            <button
-              v-for="f in FILES"
-              :key="f.id"
-              class="tab"
-              role="tab"
-              type="button"
-              :aria-selected="f.id === tab"
-              @click="pickTab(f.id)"
-            >
-              {{ f.file }}
-            </button>
+            <CodeTab v-for="f in FILES" :key="f.id" :label="f.file" :selected="f.id === tab" @click="pickTab(f.id)" />
           </div>
           <!-- eslint-disable-next-line vue/no-v-html -- output of highlight(), which escapes input -->
           <pre ref="pre" class="code"><code v-html="html" /></pre>

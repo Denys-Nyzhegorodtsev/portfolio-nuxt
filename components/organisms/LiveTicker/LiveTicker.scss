@@ -31,42 +31,20 @@ table {
   font-variant-numeric: tabular-nums;
 }
 
-td,
 th {
   padding: 0.65rem 1rem;
   text-align: right;
+  font-weight: 500;
+  color: var(--faint);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   border-bottom: 1px solid color-mix(in oklab, var(--line) 60%, transparent);
 
   &:first-child {
     text-align: left;
     color: var(--fg);
   }
-}
-
-th {
-  font-weight: 500;
-  color: var(--faint);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-tr:last-child td {
-  border-bottom: 0;
-}
-
-.up {
-  color: var(--up);
-}
-.down {
-  color: var(--down);
-}
-
-.flash-up {
-  animation: flash-up 1.4s ease-out;
-}
-.flash-down {
-  animation: flash-down 1.4s ease-out;
 }
 
 .note {
@@ -76,19 +54,7 @@ tr:last-child td {
   border-top: 1px solid var(--line);
 }
 
-@keyframes flash-up {
-  from {
-    background: color-mix(in oklab, var(--up) 18%, transparent);
-  }
-}
-@keyframes flash-down {
-  from {
-    background: color-mix(in oklab, var(--down) 18%, transparent);
-  }
-}
-
 @media (max-width: 420px) {
-  td,
   th {
     padding-inline: 0.6rem;
   }

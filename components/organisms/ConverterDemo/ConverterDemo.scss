@@ -19,30 +19,6 @@
   overflow: hidden;
 }
 
-.bar {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.7rem 0.9rem;
-  border-bottom: 1px solid var(--line);
-  background: var(--bg-2);
-
-  i {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    &:nth-child(1) { background: #ff5f57; }
-    &:nth-child(2) { background: #febc2e; }
-    &:nth-child(3) { background: #28c840; }
-  }
-}
-
-.url {
-  margin-left: 0.6rem;
-  font: 400 0.78rem var(--font-mono);
-  color: var(--muted);
-}
-
 // Fixed height, so switching tabs or "typing" code never moves the page.
 // Longer snippets scroll inside the code area.
 .body {
@@ -66,46 +42,6 @@
   gap: 1rem;
 }
 
-// caption and arrows under the icon
-.steps {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  max-width: 100%;
-}
-
-.caption {
-  font: 500 0.66rem var(--font-mono);
-  color: var(--muted);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 0.15rem 0.4rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-width: 0;
-}
-
-.nav {
-  appearance: none;
-  border: 0;
-  background: none;
-  color: var(--muted);
-  font: 500 1rem var(--font-mono);
-  line-height: 1;
-  padding: 0.1rem 0.2rem;
-  cursor: pointer;
-
-  &:hover:not(:disabled) {
-    color: var(--fg);
-  }
-  &:disabled {
-    opacity: 0.3;
-    cursor: default;
-  }
-}
-
 .code-col {
   min-width: 0;
   min-height: 0;
@@ -119,32 +55,6 @@
   padding: 0.5rem 0.5rem 0;
   border-bottom: 1px solid var(--line);
   overflow-x: auto;
-}
-
-.tab {
-  appearance: none;
-  border: 0;
-  background: none;
-  color: var(--muted);
-  font: 500 0.78rem var(--font-mono);
-  padding: 0.45rem 0.75rem;
-  border-radius: 8px 8px 0 0;
-  cursor: pointer;
-  white-space: nowrap;
-  position: relative;
-
-  &[aria-selected='true'] {
-    color: var(--fg);
-    background: var(--surface-2);
-
-    &::after {
-      content: '';
-      position: absolute;
-      inset: auto 0 -1px;
-      height: 2px;
-      background: var(--accent);
-    }
-  }
 }
 
 .code {

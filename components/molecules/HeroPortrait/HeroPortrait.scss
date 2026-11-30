@@ -35,8 +35,8 @@
   }
 }
 
-picture,
-img {
+.pic,
+.pic :deep(img) {
   display: block;
   width: 100%;
   height: auto;
@@ -44,7 +44,7 @@ img {
   border-radius: calc(var(--r) * 2 - 2px);
 }
 
-img {
+.pic :deep(img) {
   object-fit: cover;
   background: #12403f; // the photo's backdrop, shown while it loads
 }

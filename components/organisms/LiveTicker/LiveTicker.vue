@@ -9,12 +9,15 @@
         <tr><th v-for="h in head" :key="h">{{ h }}</th></tr>
       </thead>
       <tbody>
-        <tr v-for="row in rows" :key="row.pair + row.flashKey" :class="row.flash && `flash-${row.flash}`">
-          <td>{{ row.pair }}</td>
-          <td>{{ format(row.price) }}</td>
-          <td :class="change(row) >= 0 ? 'up' : 'down'">{{ signed(change(row)) }}</td>
-          <td><SparkLine :values="row.history" /></td>
-        </tr>
+        <TickerRow
+          v-for="row in rows"
+          :key="row.pair + row.flashKey"
+          :pair="row.pair"
+          :price="row.price"
+          :open="row.open"
+          :history="row.history"
+          :flash="row.flash"
+        />
       </tbody>
     </table>
     <div class="note">{{ note }}</div>
@@ -57,13 +60,6 @@ const rows = ref<Row[]>(
   })),
 );
 const rate = ref(0);
-
-const format = (v: number) =>
-  v >= 1000
-    ? v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-    : v.toFixed(v < 10 ? 4 : 2);
-const change = (r: Row) => (r.price / r.open - 1) * 100;
-const signed = (n: number) => `${n >= 0 ? '+' : ''}${n.toFixed(2)}%`;
 
 let last = -1;
 

@@ -1,0 +1,16 @@
+.ext {
+  font-size: 0.65rem;
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--tok-fn) 20%, transparent);
+  color: var(--tok-fn);
+
+  &.vue {
+    background: color-mix(in oklab, var(--up) 20%, transparent);
+    color: var(--up);
+  }
+  &.scss {
+    background: color-mix(in oklab, var(--tok-tag) 20%, transparent);
+    color: var(--tok-tag);
+  }
+}

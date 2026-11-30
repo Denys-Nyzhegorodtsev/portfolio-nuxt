@@ -1,48 +1,27 @@
 <template>
   <div>
-    <!-- outline around the hovered block -->
-    <div class="hl" :class="{ on: on && box }" :style="boxStyle" aria-hidden="true">
-      <div v-if="block" class="hl-label">&lt;{{ block.name }} /&gt; {{ fileName(block.files[0]) }}</div>
-    </div>
-
-    <div class="hint" :class="{ on: hint }">{{ c.ui.inspectHint }}</div>
+    <BlockOutline :box="box" :label="block ? `<${block.name} /> ${fileName(block.files[0])}` : undefined" :visible="on" />
+    <HintToast :text="c.ui.inspectHint" :visible="hint" />
 
     <!-- the "IDE" with the real source of the block -->
     <div ref="ide" class="ide" :class="[size, { on: on && block }]" role="dialog" :aria-label="block ? `${block.name} source` : undefined" data-inspect="inspect">
       <template v-if="block">
         <div class="title" @dblclick="setSize(size === 'max' ? 'normal' : 'max')">
-          <!-- window buttons, like macOS: close, minimise, zoom -->
-          <div class="lights">
-            <button type="button" class="close" :aria-label="c.ui.close" :title="c.ui.close" @click="toggle(false)">
-              <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 3l4 4M7 3 3 7" /></svg>
-            </button>
-            <button type="button" class="min" :aria-label="c.ui.minimize" :title="c.ui.minimize" @click="setSize(size === 'min' ? 'normal' : 'min')">
-              <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 5h5" /></svg>
-            </button>
-            <button type="button" class="max" :aria-label="c.ui.maximize" :title="c.ui.maximize" @click="setSize(size === 'max' ? 'normal' : 'max')">
-              <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2.5v5M2.5 5h5" /></svg>
-            </button>
-          </div>
+          <WindowControls
+            :close-label="c.ui.close"
+            :min-label="c.ui.minimize"
+            :max-label="c.ui.maximize"
+            @close="toggle(false)"
+            @min="setSize(size === 'min' ? 'normal' : 'min')"
+            @max="setSize(size === 'max' ? 'normal' : 'max')"
+          />
           <span class="path">{{ file }}</span>
           <span class="pin">{{ pinned ? c.ui.pinned : c.ui.clickToPin }}</span>
         </div>
         <div class="tabs" role="tablist">
-          <button
-            v-for="(f, i) in block.files"
-            :key="f"
-            type="button"
-            role="tab"
-            :aria-selected="i === tab"
-            @click="tab = i"
-          >
-            <span class="ext" :class="ext(f)">{{ ext(f) }}</span>{{ fileName(f) }}
-          </button>
+          <FileTab v-for="(f, i) in block.files" :key="f" :name="fileName(f)" :selected="i === tab" @click="tab = i" />
         </div>
-        <div ref="scroller" class="code">
-          <div class="ln">{{ lineNumbers }}</div>
-          <!-- eslint-disable-next-line vue/no-v-html -- highlight() escapes the source -->
-          <pre v-html="html" />
-        </div>
+        <CodeView ref="view" class="code" :html="html" :lines="lineCount" />
         <div class="foot">
           <span>&lt;{{ block.name }} /&gt;</span>
           <span>{{ framework.label }} · {{ lineCount }} {{ c.ui.lines }} · {{ langLabel[langOf(file)] }}</span>
@@ -66,7 +45,7 @@ const { on, current, pinned, toggle } = useInspect();
 const { current: framework } = useFramework();
 
 const ide = ref<HTMLElement | null>(null);
-const scroller = ref<HTMLElement | null>(null);
+const view = ref<{ scrollToTop: () => void } | null>(null);
 const tab = ref(0);
 const source = ref('');
 const prismReady = ref(false);
@@ -83,21 +62,8 @@ const block = computed(() => (current.value ? blocks[current.value] : null));
 const file = computed(() => block.value?.files[tab.value] ?? '');
 const html = computed(() => (prismReady.value, highlight(source.value, langOf(file.value))));
 const lineCount = computed(() => source.value.split('\n').length);
-const lineNumbers = computed(() => Array.from({ length: lineCount.value }, (_, i) => i + 1).join('\n'));
 
 const fileName = (f: string) => f.split('/').pop()!;
-const ext = (f: string) => f.split('.').pop()!;
-
-const boxStyle = computed(() =>
-  box.value
-    ? {
-        left: `${box.value.left - 4}px`,
-        top: `${box.value.top - 4}px`,
-        width: `${box.value.width + 8}px`,
-        height: `${box.value.height + 8}px`,
-      }
-    : undefined,
-);
 
 const place = () => {
   if (!target && current.value) target = document.querySelector(`[data-inspect="${current.value}"]`);
@@ -154,7 +120,7 @@ watch([file, () => on.value], async () => {
   const text = await loadSource(f);
   if (f !== file.value) return; // a newer tab won the race
   source.value = text;
-  scroller.value?.scrollTo({ top: 0 });
+  view.value?.scrollToTop();
 });
 
 let hintTimer: ReturnType<typeof setTimeout>;
