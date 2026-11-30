@@ -1,5 +1,5 @@
 /**
- * The same portfolio is (or will be) built three times: in Nuxt, React and
+ * The same portfolio is (or will be) built three times: in Nuxt, Next and
  * Angular. Each build is its own project and deploy. The switcher in the nav
  * links between them, and Inspect mode in each build shows that build's code.
  *
@@ -10,19 +10,17 @@ export default defineAppConfig({
   framework: {
     current: 'nuxt' as FrameworkId,
     list: [
-      { id: 'nuxt', label: 'Nuxt', color: '#00dc82', url: null },
-      { id: 'react', label: 'React', color: '#61dafb', url: null },
-      { id: 'angular', label: 'Angular', color: '#dd0031', url: null },
+      { id: 'nuxt', label: 'Nuxt', url: null },
+      { id: 'next', label: 'Next', url: 'https://denys-nyzhehorodtsev.netlify.app' },
+      { id: 'angular', label: 'Angular', url: null },
     ] as Framework[],
   },
 });
 
-export type FrameworkId = 'nuxt' | 'react' | 'angular';
+export type FrameworkId = 'nuxt' | 'next' | 'angular';
 export interface Framework {
   id: FrameworkId;
   label: string;
-  /** Brand colour, shown as a dot in the switcher */
-  color: string;
-  /** Base URL of that build, e.g. https://react.denys.dev. null = not built yet */
+  /** Base URL of that build, e.g. https://next.denys.dev. null = not built yet */
   url: string | null;
 }

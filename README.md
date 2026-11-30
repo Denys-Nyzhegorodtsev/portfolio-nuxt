@@ -20,7 +20,7 @@ npm test           # checks the Inspect registry and the atomic layers
 | `components/organisms/` | Page sections and big blocks: `SiteNav`, `HeroSection`, `ConverterDemo`, `SiteFooter`… |
 | `components/organisms/InspectPanel/` | Inspect mode (key **I**): outlines a block and shows its source |
 | `inspect/registry.ts` | Which source files each `data-inspect` block shows, loaded with `?raw` |
-| `components/organisms/FrameworkSwitcher/` + `app.config.ts` | Nuxt / React / Angular switcher, its colours and links |
+| `components/organisms/FrameworkSwitcher/` + `app.config.ts` | Nuxt / Next / Angular switcher, its labels and links |
 | `utils/icons.ts` | Every line icon, drawn by `<AppIcon name="…" />` |
 | `assets/scss/tokens.scss` | Colours and type, dark by default, `html.light` for light |
 | `public/og/` | Link preview cards (EN, UA); regenerate with `bash scripts/og/render.sh` |
@@ -37,7 +37,7 @@ Colours, labels, links and states come in as props; only the outer layout
 
 ## Three builds, one design
 
-The same site will exist in Nuxt, React and Angular, each as its own project.
+The same site will exist in Nuxt, Next and Angular, each as its own project.
 The switcher in the nav links between them and keeps the path, language and
 section. Inspect mode in each build shows that build's own code.
 
@@ -50,12 +50,11 @@ To keep them interchangeable, every build follows the same contract:
    `#svgforce`, `#work`, `#skills`, `#contact`.
 3. The same copy: `content/en.ts` and `content/ua.ts` can be copied as is.
 
-When a React or Angular build is deployed, set its address and redeploy:
+When the Angular build is deployed, set its address and redeploy:
 
 ```bash
-NUXT_PUBLIC_FRAMEWORK_URLS_REACT=https://react.example.dev \
 NUXT_PUBLIC_FRAMEWORK_URLS_ANGULAR=https://angular.example.dev \
 npm run generate
 ```
 
-Until then the switcher shows those options as "soon".
+Until then the switcher shows it as "soon". Next already has its address in `app.config.ts`.
