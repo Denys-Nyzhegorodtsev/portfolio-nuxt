@@ -21,8 +21,8 @@ const props = defineProps<FrameworkSwitcherProps>();
 const { list, current } = useFramework();
 const route = useRoute();
 
-// links to another build keep the language and the section
-const linkTo = (base: string) => base.replace(/\/$/, '') + route.fullPath;
+// links to another build keep the language, but not the section: no hash, no query
+const linkTo = (base: string) => base.replace(/\/$/, '') + (route.path.replace(/\/+$/, '') || '/');
 
 const options = computed(() =>
   list.value.map((f) => {
