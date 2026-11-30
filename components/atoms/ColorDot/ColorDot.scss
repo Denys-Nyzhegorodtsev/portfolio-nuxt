@@ -1,4 +1,5 @@
 .dot {
+  flex: none; // stays round when the text next to it wraps
   width: var(--dot-size);
   height: var(--dot-size);
   border-radius: 50%;
