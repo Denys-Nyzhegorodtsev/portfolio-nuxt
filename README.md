@@ -23,6 +23,7 @@ npm test           # checks the Inspect registry and the atomic layers
 | `components/organisms/FrameworkSwitcher/` + `app.config.ts` | Nuxt / React / Angular switcher, its colours and links |
 | `utils/icons.ts` | Every line icon, drawn by `<AppIcon name="…" />` |
 | `assets/scss/tokens.scss` | Colours and type, dark by default, `html.light` for light |
+| `public/og/` | Link preview cards (EN, UA); regenerate with `bash scripts/og/render.sh` |
 | `public/docs/` | CVs linked from the hero |
 
 ## Atomic design

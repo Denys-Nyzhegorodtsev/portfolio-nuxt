@@ -1,6 +1,12 @@
 import type { Content } from './types';
 
 const en: Content = {
+  seo: {
+    title: 'Denys Nyzhehorodtsev · Senior Frontend & Fullstack Engineer',
+    description:
+      'Senior Frontend & Fullstack engineer from Ukraine, 15 years building interfaces. React, Next.js, Vue/Nuxt, Angular, Node.js. Founder of SVGForce. Open to remote roles.',
+    imageAlt: 'Denys Nyzhehorodtsev, Senior Frontend & Fullstack Engineer',
+  },
   nav: { svgforce: 'svgforce', work: 'work', skills: 'skills', contact: 'contact' },
   ui: {
     inspect: 'Inspect',
