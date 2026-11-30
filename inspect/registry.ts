@@ -54,6 +54,13 @@ export const blocks: Record<string, InspectBlock> = {
     'components/atoms/VectorField/VectorField.vue',
     'components/atoms/VectorField/VectorField.scss',
   ] },
+  cvMenu: { name: 'CvMenu', files: [
+    'components/molecules/CvMenu/CvMenu.vue',
+    'components/molecules/CvMenu/CvMenu.scss',
+    'components/atoms/MagneticButton/MagneticButton.vue',
+    'components/atoms/MagneticButton/MagneticButton.scss',
+    'content/cv.ts',
+  ] },
   avatar: { name: 'HeroAvatar', files: [
     'components/molecules/HeroAvatar/HeroAvatar.vue',
     'components/molecules/HeroAvatar/HeroAvatar.scss',

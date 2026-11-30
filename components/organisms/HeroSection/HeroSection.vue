@@ -29,10 +29,7 @@
       <div class="cta">
         <MagneticButton variant="primary" href="#work">{{ c.hero.ctaWork }}</MagneticButton>
         <MagneticButton href="https://svgforce.dev" external>svgforce.dev ↗</MagneticButton>
-        <MagneticButton :href="cv.href" :download="cv.download">
-          <AppIcon name="download" />
-          {{ c.hero.ctaCv }}
-        </MagneticButton>
+        <CvMenu :label="c.hero.ctaCv" :files="cvFiles" />
         <MagneticButton data-inspect-toggle @click.stop="open('hero')">
           <AppIcon name="code" />
           {{ c.hero.ctaSource }}
@@ -49,9 +46,9 @@ import { CV_FILES } from '~/content/cv';
 
 const c = useContent();
 
-// A computed, not CV_FILES[0] in the template: the Vue extension in VS Code
-// takes the imported const for a ref there and reports a false `.value` error.
-const cv = computed(() => CV_FILES[0]);
+// A local const, not CV_FILES in the template: the Vue extension in VS Code
+// takes an imported const for a ref there and reports a false `.value` error.
+const cvFiles = CV_FILES;
 const { open } = useInspect();
 </script>
 
