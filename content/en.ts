@@ -22,12 +22,12 @@ const en: Content = {
     pressI: 'Press I to read the source of any block',
   },
   hero: {
-    status: 'Open to senior frontend & full stack roles · Ukraine · remote',
+    status: 'Open to senior frontend & fullstack roles · Ukraine · remote',
     first: 'Denys',
     last: 'Nyzhehorodtsev',
     roles: [
       'Senior Frontend Engineer',
-      'Full Stack Developer',
+      'Fullstack Developer',
       'Founder of SVGForce',
       'Design-tokens person',
       'Real-time UI builder',
@@ -138,7 +138,13 @@ const en: Content = {
     cv: 'Download CV',
     text: "I'm happy to own a feature across the whole stack, or to set up a frontend from nothing and pair with your backend team.",
   },
-  footer: { rights: 'Denys Nyzhehorodtsev', built: 'Built with Nuxt 4, Vue 3 and SCSS' },
+  footer: {
+    rights: 'Denys Nyzhehorodtsev',
+    built: 'Built with Nuxt 4, Vue 3 and SCSS',
+    tagline: 'Senior frontend & fullstack engineer. Open to remote roles.',
+    contacts: 'Contacts',
+    framework: 'This site in',
+  },
 };
 
 export default en;

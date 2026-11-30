@@ -47,13 +47,13 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
-      title: 'Denys Nyzhehorodtsev · Senior Frontend & Full Stack Engineer',
+      title: 'Denys Nyzhehorodtsev · Senior Frontend & Fullstack Engineer',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
         {
           name: 'description',
           content:
-            'Senior Frontend and Full Stack engineer from Ukraine. Builder of SVGForce. React, Next.js, Vue, Node.js, PostgreSQL.',
+            'Senior Frontend and Fullstack engineer from Ukraine. Builder of SVGForce. React, Next.js, Vue, Node.js, PostgreSQL.',
         },
         { name: 'theme-color', content: '#0b0d14' },
       ],

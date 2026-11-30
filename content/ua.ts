@@ -22,12 +22,12 @@ const ua: Content = {
     pressI: 'Натисніть I, щоб побачити код будь-якого блоку',
   },
   hero: {
-    status: 'Відкритий до ролей senior frontend і full stack · Україна · віддалено',
+    status: 'Відкритий до ролей senior frontend і fullstack · Україна · віддалено',
     first: 'Денис',
     last: 'Нижегородцев',
     roles: [
       'Senior Frontend Engineer',
-      'Full Stack Developer',
+      'Fullstack Developer',
       'Засновник SVGForce',
       'Людина дизайн-токенів',
       'Будую real-time UI',
@@ -138,7 +138,13 @@ const ua: Content = {
     cv: 'Завантажити CV',
     text: 'Охоче візьму фічу на весь стек або зберу фронтенд з нуля й працюватиму в парі з вашою бекенд-командою.',
   },
-  footer: { rights: 'Денис Нижегородцев', built: 'Зроблено на Nuxt 4, Vue 3 і SCSS' },
+  footer: {
+    rights: 'Денис Нижегородцев',
+    built: 'Зроблено на Nuxt 4, Vue 3 і SCSS',
+    tagline: 'Senior frontend і fullstack інженер. Відкритий до віддаленої роботи.',
+    contacts: 'Контакти',
+    framework: 'Цей сайт на',
+  },
 };
 
 export default ua;
