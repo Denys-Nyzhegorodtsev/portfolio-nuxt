@@ -1,0 +1,13 @@
+.job {
+  display: grid;
+  gap: 0.25rem;
+}
+
+b {
+  font: 600 1.05rem var(--font-display);
+}
+
+.text {
+  color: var(--muted);
+  font-size: 0.9rem;
+}

@@ -10,9 +10,9 @@ export default defineAppConfig({
   framework: {
     current: 'nuxt' as FrameworkId,
     list: [
-      { id: 'nuxt', label: 'Nuxt', url: null },
-      { id: 'react', label: 'React', url: null },
-      { id: 'angular', label: 'Angular', url: null },
+      { id: 'nuxt', label: 'Nuxt', color: '#00dc82', url: null },
+      { id: 'react', label: 'React', color: '#61dafb', url: null },
+      { id: 'angular', label: 'Angular', color: '#dd0031', url: null },
     ] as Framework[],
   },
 });
@@ -21,6 +21,8 @@ export type FrameworkId = 'nuxt' | 'react' | 'angular';
 export interface Framework {
   id: FrameworkId;
   label: string;
+  /** Brand colour, shown as a dot in the switcher */
+  color: string;
   /** Base URL of that build, e.g. https://react.denys.dev. null = not built yet */
   url: string | null;
 }

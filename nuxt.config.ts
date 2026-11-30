@@ -4,8 +4,8 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
 
-  // Each component has its own folder (components/Hero/VectorField/VectorField.vue) but is
-  // used by file name only: <VectorField />, not <HeroVectorFieldVectorField />.
+  // Atomic design: components/atoms, molecules, organisms, one folder per component.
+  // A component is used by file name only: <ColorDot />, not <AtomsColorDotColorDot />.
   components: [{ path: '~/components', pathPrefix: false }],
 
   // Addresses of the React and Angular builds, for the framework switcher.

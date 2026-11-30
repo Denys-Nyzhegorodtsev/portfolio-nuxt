@@ -1,0 +1,18 @@
+.head {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  max-width: 44rem;
+}
+
+h2 {
+  font-size: var(--step-3);
+  line-height: 1.08;
+  font-weight: 800;
+}
+
+p {
+  color: var(--muted);
+  margin: 0;
+  max-width: 62ch;
+}

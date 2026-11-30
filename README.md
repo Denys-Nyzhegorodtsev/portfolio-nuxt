@@ -7,7 +7,7 @@ starter and the design prototype. Nuxt 4, Vue 3, SCSS, static output.
 npm install
 npm run dev        # http://localhost:3000
 npm run generate   # static site in .output/public (/, /ua)
-npm test           # checks the Inspect registry
+npm test           # checks the Inspect registry and the atomic layers
 ```
 
 ## What's where
@@ -15,12 +15,24 @@ npm test           # checks the Inspect registry
 | Path | What |
 | --- | --- |
 | `content/en.ts`, `content/ua.ts` | All page copy, English and Ukrainian (`/` and `/ua`) |
-| `components/<Section>/<Component>/` | One folder per component with `Component.vue` (template + script) and `Component.scss` (styles), grouped by section: Hero, SvgForce, Work, Realtime, Skills, Contact |
-| `components/Inspect/InspectPanel/` | Inspect mode (key **I**): outlines a block and shows its source |
+| `components/atoms/` | Smallest parts, driven by props: `ColorDot` (colour, size), `AppIcon` (name), `SoonBadge`, `TechChip`, `MiniButton`, `IconButton`… |
+| `components/molecules/` | Small groups of atoms: `FrameworkOption`, `StatCard`, `SkillCard`, `ContactCard`, `SocialLink`… |
+| `components/organisms/` | Page sections and big blocks: `SiteNav`, `HeroSection`, `ConverterDemo`, `SiteFooter`… |
+| `components/organisms/InspectPanel/` | Inspect mode (key **I**): outlines a block and shows its source |
 | `inspect/registry.ts` | Which source files each `data-inspect` block shows, loaded with `?raw` |
-| `components/FrameworkSwitcher/` + `app.config.ts` | Nuxt / React / Angular switcher |
+| `components/organisms/FrameworkSwitcher/` + `app.config.ts` | Nuxt / React / Angular switcher, its colours and links |
+| `utils/icons.ts` | Every line icon, drawn by `<AppIcon name="…" />` |
 | `assets/scss/tokens.scss` | Colours and type, dark by default, `html.light` for light |
 | `public/docs/` | CVs linked from the hero |
+
+## Atomic design
+
+Every component has its own folder, `components/<level>/<Name>/`, with `<Name>.vue`
+(template + script) and `<Name>.scss` (styles, when it has any). A component is
+used by file name only: `<ColorDot color="#00dc82" />`. It may use components of
+its own level or below, never above; `tests/atomic-layers.test.ts` checks that.
+Colours, labels, links and states come in as props; only the outer layout
+(margins, position, grid cell) belongs to the parent.
 
 ## Three builds, one design
 
