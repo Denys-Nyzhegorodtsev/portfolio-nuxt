@@ -29,7 +29,7 @@ const ua: Content = {
       'Senior Frontend Engineer',
       'Fullstack Developer',
       'Засновник SVGForce',
-      'Інженер дизайн-систем',
+      'Design systems engineer',
       'Будую real-time UI',
     ],
     lead: 'Я будую продукти з нуля. <b>SVGForce</b> я написав сам, від схеми Postgres до білінгу, а на <b>rz-playex</b> був єдиним frontend-інженером. П’ятнадцять років інтерфейсів, від банківських платформ до живих курсів криптовалют.',
