@@ -29,7 +29,7 @@
       <div class="cta">
         <MagneticButton variant="primary" href="#work">{{ c.hero.ctaWork }}</MagneticButton>
         <MagneticButton href="https://svgforce.dev" external>svgforce.dev ↗</MagneticButton>
-        <MagneticButton :href="cvHref" download>
+        <MagneticButton :href="cv.href" :download="cv.download">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
           </svg>
@@ -53,9 +53,9 @@ import { CV_FILES } from '~/content/cv';
 
 const c = useContent();
 
-// A computed, not CV_FILES[0].href in the template: the Vue extension in VS Code
+// A computed, not CV_FILES[0] in the template: the Vue extension in VS Code
 // takes the imported const for a ref there and reports a false `.value` error.
-const cvHref = computed(() => CV_FILES[0].href);
+const cv = computed(() => CV_FILES[0]);
 const { open } = useInspect();
 </script>
 

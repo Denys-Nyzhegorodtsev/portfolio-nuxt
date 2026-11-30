@@ -33,7 +33,7 @@
               <span>PDF</span>
             </div>
             <div class="cv-files">
-              <a v-for="f in CV_FILES" :key="f.href" class="copy" :href="f.href" download>↓ {{ f.label }}</a>
+              <a v-for="f in CV_FILES" :key="f.href" class="copy" :href="f.href" :download="f.download">↓ {{ f.label }}</a>
             </div>
           </div>
         </div>
