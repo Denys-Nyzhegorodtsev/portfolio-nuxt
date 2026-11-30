@@ -32,86 +32,21 @@
   margin-top: 2.2rem;
 }
 
-.link {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 1rem 1.1rem;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: color-mix(in oklab, var(--bg) 50%, transparent);
-  text-decoration: none;
-  transition: border-color 0.2s, transform 0.2s;
-  min-width: 0;
-
-  &:hover {
-    border-color: var(--accent);
-    transform: translateX(4px);
-  }
-
-  svg {
-    flex: none;
-    color: var(--accent);
-  }
-
-  .text {
-    min-width: 0;
-  }
-
-  small {
-    display: block;
-    font: 500 0.7rem var(--font-mono);
-    color: var(--faint);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-
-  span,
-  a {
-    font: 500 0.95rem var(--font-mono);
-    overflow-wrap: anywhere;
-    text-decoration: none;
-  }
-}
-
 .copy {
   margin-left: auto;
-  appearance: none;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--muted);
-  border-radius: 8px;
-  font: 500 0.72rem var(--font-mono);
-  padding: 0.3rem 0.55rem;
-  cursor: pointer;
-
-  &:hover {
-    color: var(--fg);
-    border-color: var(--accent);
-  }
 }
 
-// CV row spans both columns and offers one download per CV
-.cv {
-  grid-column: 1 / -1;
-
-  &:hover {
-    transform: none;
-  }
-}
-
+// one download per CV
 .cv-files {
   margin-left: auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.4rem;
+}
 
-  .copy {
-    margin-left: 0;
-    font: 500 0.78rem var(--font-mono);
-    padding: 0.4rem 0.7rem;
-  }
+.cv-file {
+  overflow-wrap: anywhere;
 }
 
 // two columns only when a card is wide enough for the whole e-mail
@@ -122,42 +57,23 @@
 }
 
 @media (max-width: 620px) {
-  // the e-mail needs the card's full width to fit on one line, so the values
-  // scale with the screen and "copy" moves up to the label's row
-  .link {
-    position: relative;
-    padding-inline: 0.9rem;
-
-    span,
-    a {
-      font-size: clamp(0.75rem, 3.5vw, 0.95rem);
-    }
-
-    > .copy {
-      position: absolute;
-      top: 0.6rem;
-      right: 0.6rem;
-    }
+  // the e-mail needs the card's full width, so "copy" moves up to the label's row
+  .copy {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
   }
 
   // the CV buttons go on their own row, so "Download CV" keeps one line
-  .cv {
-    flex-wrap: wrap;
-
-    small {
-      white-space: nowrap;
-    }
-  }
-
   .cv-files {
     flex-basis: 100%;
     margin-left: 0;
     justify-content: stretch;
+  }
 
-    .copy {
-      flex: 1;
-      text-align: center;
-      white-space: nowrap;
-    }
+  .cv-file {
+    flex: 1;
+    text-align: center;
+    white-space: nowrap;
   }
 }

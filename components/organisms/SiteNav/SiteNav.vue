@@ -4,7 +4,7 @@
       <Logo />
       <ul class="links">
         <li v-for="id in LINKS" :key="id">
-          <a :href="`#${id}`">{{ c.nav[id] }}</a>
+          <NavLink :href="`#${id}`" :label="c.nav[id]" />
         </li>
       </ul>
       <FrameworkSwitcher class="switch" :label="c.ui.framework" :soon-label="c.ui.soon" :here-label="c.ui.here" />

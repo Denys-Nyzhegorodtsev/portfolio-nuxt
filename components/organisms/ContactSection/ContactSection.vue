@@ -7,34 +7,22 @@
         <p>{{ c.contact.text }}</p>
 
         <div class="links">
-          <div class="link">
-            <AppIcon name="email" :size="22" />
-            <div class="text">
-              <small>Email</small>
-              <!-- if it must wrap (very narrow phones), wrap after the @ -->
-              <a :href="`mailto:${EMAIL}`">{{ EMAIL_USER }}@<wbr>{{ EMAIL_DOMAIN }}</a>
-            </div>
-            <button class="copy" type="button" @click="copy">{{ copied ? c.ui.copied : c.ui.copy }}</button>
-          </div>
+          <ContactCard icon="email" label="Email">
+            <EmailLink :email="EMAIL" />
+            <template #action>
+              <MiniButton class="copy" @click="copy">{{ copied ? c.ui.copied : c.ui.copy }}</MiniButton>
+            </template>
+          </ContactCard>
 
-          <a v-for="l in LINKS" :key="l.label" class="link" :href="l.href" target="_blank" rel="noopener">
-            <AppIcon :name="l.icon" :size="22" />
-            <div class="text">
-              <small>{{ l.label }}</small>
-              <span>{{ l.handle }}</span>
-            </div>
-          </a>
+          <ContactCard v-for="l in LINKS" :key="l.label" :icon="l.icon" :label="l.label" :value="l.handle" :href="l.href" />
 
-          <div class="link cv">
-            <AppIcon name="fileDownload" :size="22" />
-            <div class="text">
-              <small>{{ c.contact.cv }}</small>
-              <span>PDF</span>
-            </div>
-            <div class="cv-files">
-              <a v-for="f in CV_FILES" :key="f.href" class="copy" :href="f.href" :download="f.download">↓ {{ f.label }}</a>
-            </div>
-          </div>
+          <ContactCard icon="fileDownload" :label="c.contact.cv" value="PDF" wide>
+            <template #action>
+              <div class="cv-files">
+                <MiniButton v-for="f in CV_FILES" :key="f.href" class="cv-file" size="md" :href="f.href" :download="f.download">↓ {{ f.label }}</MiniButton>
+              </div>
+            </template>
+          </ContactCard>
         </div>
       </div>
     </div>
@@ -46,7 +34,6 @@ import { EMAIL, LINKS } from '~/content/contacts';
 import { CV_FILES } from '~/content/cv';
 
 const c = useContent();
-const [EMAIL_USER, EMAIL_DOMAIN] = EMAIL.split('@');
 
 const copied = ref(false);
 const copy = async () => {

@@ -1,15 +1,14 @@
 <template>
-  <button
-    class="btn-icon inspect-btn"
-    type="button"
+  <IconButton
+    class="inspect-btn"
     data-inspect-toggle
     :aria-pressed="on"
     :title="title"
     @click="toggle()"
   >
     <AppIcon name="inspect" />
-    <span>{{ label }}</span><kbd class="hide-sm">I</kbd>
-  </button>
+    <span>{{ label }}</span><KbdKey class="hide-sm" label="I" />
+  </IconButton>
 </template>
 
 <script setup lang="ts">

@@ -65,14 +65,6 @@ section {
   animation: blink 1s steps(2) infinite;
 }
 
-kbd {
-  font: 500 0.72rem var(--font-mono);
-  border: 1px solid currentColor;
-  border-radius: 4px;
-  padding: 0 0.3rem;
-  opacity: 0.7;
-}
-
 // Reveal on scroll, where the browser supports scroll-driven animations.
 // Content is visible at rest everywhere else.
 @supports (animation-timeline: view()) {

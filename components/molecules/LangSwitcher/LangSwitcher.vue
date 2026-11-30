@@ -1,13 +1,12 @@
 <template>
-  <NuxtLink
-    class="btn-icon"
+  <IconButton
     :to="switchLocalePath(other.code)"
     :hreflang="other.language"
     :title="other.name"
     :aria-label="`${label}: ${other.name}`"
   >
     {{ other.code.toUpperCase() }}
-  </NuxtLink>
+  </IconButton>
 </template>
 
 <script setup lang="ts">

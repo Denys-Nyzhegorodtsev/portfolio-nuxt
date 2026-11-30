@@ -1,9 +1,9 @@
 <template>
-  <button class="btn-icon" type="button" :aria-label="label" :title="label" @click="toggle">
+  <IconButton :aria-label="label" :title="label" @click="toggle">
     <!-- the icon shows the theme you will switch to; CSS picks one, so SSR and client agree -->
     <AppIcon class="sun" name="sun" />
     <AppIcon class="moon" name="moon" />
-  </button>
+  </IconButton>
 </template>
 
 <script setup lang="ts">

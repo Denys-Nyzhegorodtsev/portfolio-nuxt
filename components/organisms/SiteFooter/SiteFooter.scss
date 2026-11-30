@@ -32,50 +32,12 @@ footer {
   line-height: 1.55;
 }
 
-h2 {
-  margin: 0 0 1rem;
-  font: 500 0.72rem var(--font-mono);
-  color: var(--faint);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
 .socials {
   display: grid;
   gap: 0.55rem;
   margin: 0;
   padding: 0;
   list-style: none;
-
-  a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-    max-width: 100%;
-    color: var(--muted);
-    font: 500 0.85rem var(--font-mono);
-    text-decoration: none;
-    transition: color 0.2s;
-
-    &:hover {
-      color: var(--fg);
-
-      svg {
-        color: var(--accent);
-        transform: translateY(-1px);
-      }
-    }
-  }
-
-  svg {
-    flex: none;
-    color: var(--faint);
-    transition: color 0.2s, transform 0.2s;
-  }
-
-  span {
-    overflow-wrap: anywhere;
-  }
 }
 
 .bottom {

@@ -7,28 +7,18 @@
           <p>{{ c.footer.tagline }}</p>
         </div>
 
-        <nav class="col" :aria-label="c.footer.contacts">
-          <h2>{{ c.footer.contacts }}</h2>
+        <FooterColumn as="nav" :title="c.footer.contacts" :aria-label="c.footer.contacts">
           <ul class="socials">
-            <li>
-              <a :href="`mailto:${EMAIL}`" :title="EMAIL">
-                <AppIcon name="email" />
-                <span>{{ EMAIL }}</span>
-              </a>
-            </li>
+            <li><SocialLink icon="email" :label="EMAIL" :href="`mailto:${EMAIL}`" :title="EMAIL" /></li>
             <li v-for="l in LINKS" :key="l.label">
-              <a :href="l.href" target="_blank" rel="noopener" :title="l.label">
-                <AppIcon :name="l.icon" />
-                <span>{{ l.handle }}</span>
-              </a>
+              <SocialLink :icon="l.icon" :label="l.handle" :href="l.href" :title="l.label" external />
             </li>
           </ul>
-        </nav>
+        </FooterColumn>
 
-        <div class="col">
-          <h2>{{ c.footer.framework }}</h2>
+        <FooterColumn :title="c.footer.framework">
           <FrameworkSwitcher :label="c.ui.framework" :soon-label="c.ui.soon" :here-label="c.ui.here" />
-        </div>
+        </FooterColumn>
       </div>
 
       <div class="bottom">
