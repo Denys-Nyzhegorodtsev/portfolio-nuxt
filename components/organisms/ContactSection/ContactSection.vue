@@ -2,7 +2,7 @@
   <section id="contact" class="flush">
     <div class="wrap">
       <div class="contact reveal" data-inspect="contact">
-        <div class="eyebrow">{{ c.contact.eyebrow }}</div>
+        <SectionEyebrow :text="c.contact.eyebrow" />
         <h2>{{ c.contact.title }}</h2>
         <p>{{ c.contact.text }}</p>
 

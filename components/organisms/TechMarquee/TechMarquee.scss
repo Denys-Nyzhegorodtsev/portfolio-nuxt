@@ -17,19 +17,6 @@
   animation: scroll 40s linear infinite;
   font: 500 1.05rem var(--font-mono);
   color: var(--muted);
-
-  span {
-    display: inline-flex;
-    align-items: center;
-    gap: 2.6rem;
-    white-space: nowrap;
-
-    &::after {
-      content: '◆';
-      color: var(--accent);
-      font-size: 0.6rem;
-    }
-  }
 }
 
 @keyframes scroll {

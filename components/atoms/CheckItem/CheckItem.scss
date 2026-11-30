@@ -1,0 +1,16 @@
+.check {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 0.6rem;
+  font-size: 0.95rem;
+
+  &::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    margin-top: 0.25rem;
+    border-radius: 5px;
+    background: color-mix(in oklab, var(--accent-3) 22%, transparent);
+    border: 1px solid var(--accent-3);
+  }
+}

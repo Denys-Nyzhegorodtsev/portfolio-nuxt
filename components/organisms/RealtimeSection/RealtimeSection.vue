@@ -2,7 +2,7 @@
   <section class="flush">
     <div class="wrap rt">
       <div class="reveal">
-        <div class="eyebrow">{{ c.realtime.eyebrow }}</div>
+        <SectionEyebrow :text="c.realtime.eyebrow" />
         <h2>{{ c.realtime.title }}</h2>
         <p>{{ c.realtime.text }}</p>
       </div>

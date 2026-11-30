@@ -2,13 +2,11 @@
   <article ref="el" class="card reveal" :class="{ wide: project.wide }" data-inspect="card" v-on="tilt">
     <div class="top">
       <h3>{{ project.name }}</h3>
-      <span class="when">{{ project.when }}</span>
+      <PeriodLabel :text="project.when" />
     </div>
     <div class="role">{{ project.role }}</div>
     <p>{{ project.text }}</p>
-    <div class="stack">
-      <span v-for="t in project.stack" :key="t" class="chip">{{ t }}</span>
-    </div>
+    <ChipList class="tech" :items="project.stack" />
   </article>
 </template>
 

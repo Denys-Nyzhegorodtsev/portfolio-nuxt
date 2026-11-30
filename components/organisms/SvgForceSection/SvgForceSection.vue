@@ -2,15 +2,13 @@
   <section id="svgforce">
     <div class="wrap feature">
       <div class="reveal" data-inspect="svgforce">
-        <div class="eyebrow">{{ c.svgforce.eyebrow }}</div>
+        <SectionEyebrow :text="c.svgforce.eyebrow" />
         <h3>{{ c.svgforce.title }}</h3>
         <p>{{ c.svgforce.text }}</p>
         <ul class="checks">
-          <li v-for="item in c.svgforce.checks" :key="item">{{ item }}</li>
+          <CheckItem v-for="item in c.svgforce.checks" :key="item">{{ item }}</CheckItem>
         </ul>
-        <div class="stack">
-          <span v-for="t in c.svgforce.stack" :key="t" class="chip">{{ t }}</span>
-        </div>
+        <ChipList class="tech" :items="c.svgforce.stack" />
       </div>
       <ConverterDemo class="reveal" :preview-label="c.svgforce.previewLabel" />
     </div>
