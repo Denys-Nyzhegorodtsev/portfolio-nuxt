@@ -1,5 +1,5 @@
 /** Contacts and social links, shared by the contact section and the footer. */
-export const EMAIL = 'denis.nigegorodcev@gmail.com';
+export const EMAIL = 'denys.nyzhehorodtsev@gmail.com';
 
 /** Inner SVG of the e-mail icon (24×24, stroke). */
 export const EMAIL_ICON = '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>';
