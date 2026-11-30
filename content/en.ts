@@ -29,7 +29,7 @@ const en: Content = {
       'Senior Frontend Engineer',
       'Fullstack Developer',
       'Founder of SVGForce',
-      'Design-tokens person',
+      'Design systems engineer',
       'Real-time UI builder',
     ],
     lead: 'I build products from zero. I wrote <b>SVGForce</b> alone, from the Postgres schema to billing, and I was the only frontend engineer on <b>rz-playex</b>. Fifteen years of interfaces, from bank platforms to live crypto prices.',
