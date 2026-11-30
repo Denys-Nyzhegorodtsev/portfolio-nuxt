@@ -8,6 +8,7 @@ export interface Project {
 }
 
 export interface Content {
+  seo: { title: string; description: string; imageAlt: string };
   nav: { svgforce: string; work: string; skills: string; contact: string };
   ui: {
     inspect: string;

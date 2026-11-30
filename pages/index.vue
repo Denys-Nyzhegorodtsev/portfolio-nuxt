@@ -20,9 +20,34 @@ useHead(() => ({
   meta: head.value.meta,
 }));
 
+// Link previews need absolute URLs. The cards come from scripts/og/render.sh.
+// Nuxt also reads NUXT_PUBLIC_SITE_URL as is, so a trailing slash is dropped here too.
+const siteUrl = useRuntimeConfig().public.siteUrl.replace(/\/$/, '');
+const { locale } = useI18n();
+const route = useRoute();
+
+const title = () => c.value.seo.title;
+const description = () => c.value.seo.description;
+const image = () => `${siteUrl}/og/og-${locale.value === 'ua' ? 'ua' : 'en'}.jpg`;
+const imageAlt = () => c.value.seo.imageAlt;
+
 useSeoMeta({
-  ogTitle: 'Denys Nyzhehorodtsev · Senior Frontend & Fullstack Engineer',
-  ogDescription: () => c.value.svgforce.text,
+  title,
+  description,
+  ogTitle: title,
+  ogDescription: description,
   ogType: 'website',
+  ogSiteName: 'Denys Nyzhehorodtsev',
+  ogUrl: () => siteUrl + (route.path.replace(/\/+$/, '') || '/'),
+  ogImage: image,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageType: 'image/jpeg',
+  ogImageAlt: imageAlt,
+  twitterCard: 'summary_large_image',
+  twitterTitle: title,
+  twitterDescription: description,
+  twitterImage: image,
+  twitterImageAlt: imageAlt,
 });
 </script>

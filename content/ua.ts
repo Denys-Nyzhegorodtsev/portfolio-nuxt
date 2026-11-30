@@ -1,6 +1,12 @@
 import type { Content } from './types';
 
 const ua: Content = {
+  seo: {
+    title: 'Денис Нижегородцев · Senior Frontend & Fullstack Engineer',
+    description:
+      'Senior Frontend і Fullstack інженер з України, 15 років створюю інтерфейси. React, Next.js, Vue/Nuxt, Angular, Node.js. Засновник SVGForce. Відкритий до віддаленої роботи.',
+    imageAlt: 'Денис Нижегородцев, Senior Frontend & Fullstack Engineer',
+  },
   nav: { svgforce: 'svgforce', work: 'проєкти', skills: 'навички', contact: 'контакти' },
   ui: {
     inspect: 'Inspect',

@@ -1,5 +1,12 @@
 import { defineNuxtConfig } from 'nuxt/config';
 
+// The site's public address, without a trailing slash. Canonical links, hreflang and
+// link previews are built from it. To move to another domain, set NUXT_PUBLIC_SITE_URL
+// when building or change the default here.
+const SITE_URL = (
+  process.env.NUXT_PUBLIC_SITE_URL || 'https://denys-nyzhehorodtsev-nuxt.netlify.app'
+).replace(/\/$/, '');
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
@@ -8,10 +15,12 @@ export default defineNuxtConfig({
   // A component is used by file name only: <ColorDot />, not <AtomsColorDotColorDot />.
   components: [{ path: '~/components', pathPrefix: false }],
 
-  // Addresses of the React and Angular builds, for the framework switcher.
+  // siteUrl: see SITE_URL above.
+  // frameworkUrls: addresses of the React and Angular builds, for the framework switcher.
   // Empty means "not built yet". See app.config.ts.
   runtimeConfig: {
     public: {
+      siteUrl: SITE_URL,
       frameworkUrls: {
         nuxt: '',
         react: '',
@@ -41,7 +50,7 @@ export default defineNuxtConfig({
       { code: 'ua', language: 'uk-UA', name: 'Українська' },
     ],
     detectBrowserLanguage: false,
-    baseUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://denys.dev',
+    baseUrl: SITE_URL,
   },
 
   app: {
@@ -53,7 +62,7 @@ export default defineNuxtConfig({
         {
           name: 'description',
           content:
-            'Senior Frontend and Fullstack engineer from Ukraine. Builder of SVGForce. React, Next.js, Vue, Node.js, PostgreSQL.',
+            'Senior Frontend & Fullstack engineer from Ukraine, 15 years building interfaces. React, Next.js, Vue/Nuxt, Angular, Node.js. Founder of SVGForce. Open to remote roles.',
         },
         { name: 'theme-color', content: '#0b0d14' },
       ],
