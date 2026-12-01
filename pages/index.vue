@@ -22,7 +22,10 @@ useHead(() => ({
 
 // Link previews need absolute URLs. The cards come from scripts/og/render.sh.
 // Nuxt also reads NUXT_PUBLIC_SITE_URL as is, so a trailing slash is dropped here too.
-const siteUrl = useRuntimeConfig().public.siteUrl.replace(/\/$/, '');
+// og:url names the main build, the same address as the canonical link (nuxt.config.ts).
+const { siteUrl: rawSiteUrl, canonicalUrl: rawCanonicalUrl } = useRuntimeConfig().public;
+const siteUrl = rawSiteUrl.replace(/\/$/, '');
+const canonicalUrl = rawCanonicalUrl.replace(/\/$/, '');
 const { locale } = useI18n();
 const route = useRoute();
 
@@ -38,7 +41,7 @@ useSeoMeta({
   ogDescription: description,
   ogType: 'website',
   ogSiteName: 'Denys Nyzhehorodtsev',
-  ogUrl: () => siteUrl + (route.path.replace(/\/+$/, '') || '/'),
+  ogUrl: () => canonicalUrl + (route.path.replace(/\/+$/, '') || '/'),
   ogImage: image,
   ogImageWidth: 1200,
   ogImageHeight: 630,

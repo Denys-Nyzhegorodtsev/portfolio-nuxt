@@ -1,10 +1,18 @@
 import { defineNuxtConfig } from 'nuxt/config';
 
-// The site's public address, without a trailing slash. Canonical links, hreflang and
-// link previews are built from it. To move to another domain, set NUXT_PUBLIC_SITE_URL
-// when building or change the default here.
+// The site's public address, without a trailing slash. Link preview images are built
+// from it. To move to another domain, set NUXT_PUBLIC_SITE_URL when building or change
+// the default here.
 const SITE_URL = (
   process.env.NUXT_PUBLIC_SITE_URL || 'https://denys-nyzhehorodtsev-nuxt.netlify.app'
+).replace(/\/$/, '');
+
+// The same portfolio is also built in Next and Angular. Search engines should index one
+// copy only, so canonical, hreflang and og:url of this build point to the Next build.
+// Visitors can still open and switch between all three. Override with
+// NUXT_PUBLIC_CANONICAL_URL.
+const CANONICAL_URL = (
+  process.env.NUXT_PUBLIC_CANONICAL_URL || 'https://denys-nyzhehorodtsev.netlify.app'
 ).replace(/\/$/, '');
 
 export default defineNuxtConfig({
@@ -15,10 +23,11 @@ export default defineNuxtConfig({
   // A component is used by file name only: <ColorDot />, not <AtomsColorDotColorDot />.
   components: [{ path: '~/components', pathPrefix: false }],
 
-  // siteUrl: see SITE_URL above.
+  // siteUrl, canonicalUrl: see SITE_URL and CANONICAL_URL above.
   runtimeConfig: {
     public: {
       siteUrl: SITE_URL,
+      canonicalUrl: CANONICAL_URL,
     },
   },
 
@@ -43,7 +52,8 @@ export default defineNuxtConfig({
       { code: 'ua', language: 'uk-UA', name: 'Українська' },
     ],
     detectBrowserLanguage: false,
-    baseUrl: SITE_URL,
+    // canonical and hreflang links come from here, so they point to the main build
+    baseUrl: CANONICAL_URL,
   },
 
   app: {
