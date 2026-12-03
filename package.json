@@ -27,5 +27,10 @@
     "husky": "^9.1.7",
     "sass": "^1.80.5",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.0.2"
+    }
   }
 }
